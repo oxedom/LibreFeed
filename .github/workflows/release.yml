@@ -1,0 +1,33 @@
+# Pushing a tag such as v0.5.3 publishes a GitHub release. It does not submit anything to the stores.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check that the tag matches the manifest
+        run: test "$TAG" = "v$(jq -r .version extension/manifest.json)"
+      - run: npm test
+      - run: sh store/package.sh
+      - name: Check that the project page offers the same build
+        run: cmp "downloads/librefeed-${TAG#v}-source.zip" "web-ext-artifacts/librefeed-${TAG#v}-source.zip"
+      - name: Take the notes from the changelog
+        run: |
+          awk -v heading="## ${TAG#v} " 'index($0, heading) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q . notes.md
+          echo "**Install:** download the ZIP for your browser, unzip it and [load the folder](https://github.com/oxedom/LibreFeed#install-from-the-zip). These ZIPs are unsigned." >> notes.md
+      - name: Publish
+        run: |
+          gh release create "$TAG" --verify-tag --title "LibreFeed ${TAG#v}" --notes-file notes.md \
+            "web-ext-artifacts/librefeed-${TAG#v}-chrome.zip" "web-ext-artifacts/librefeed-${TAG#v}-firefox.zip"

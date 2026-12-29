@@ -1,0 +1,48 @@
+name: Something is broken
+description: Instagram stops working with LibreFeed on, or the popup misbehaves.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: First turn LibreFeed off and reload Instagram. If the problem stays, it isn't LibreFeed.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Issues are public, so leave out personal details.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone else make it happen?
+      placeholder: |
+        1. Open www.instagram.com
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Firefox
+        - Firefox for Android
+        - Another browser (say which above)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LibreFeed version
+      description: Shown at the top right of the popup.
+      placeholder: 0.5.3
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console messages
+      description: Optional. In DevTools, open the Console and copy any lines that mention `librefeed`.
+      render: text

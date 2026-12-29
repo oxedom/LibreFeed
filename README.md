@@ -1,10 +1,27 @@
 ![LibreFeed — A Feed of Choice](branding/header.png)
 
-LibreFeed hides ads, suggested posts and people, collabs with strangers, the Reels tab and the Explore grid on **instagram.com**. Search and messages still work.
+[![Release](https://img.shields.io/github/v/release/oxedom/LibreFeed?label=release&color=1a7f4b)](https://github.com/oxedom/LibreFeed/releases/latest)
+[![Tests](https://github.com/oxedom/LibreFeed/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/oxedom/LibreFeed/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-496d90)](LICENSE)
 
-No servers, tracking or extra account. Settings and counts stay in your browser.
+**See only the people you follow on Instagram.** LibreFeed is a free browser extension for Chrome, Firefox and Firefox for Android. It hides ads, suggestions and the rest on **instagram.com**. Search and messages still work.
 
-[Project page](https://oxedom.github.io/LibreFeed/) · [Privacy](PRIVACY.md) · [MIT license](LICENSE)
+[Project page](https://oxedom.github.io/LibreFeed/) · [Install](#install) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+
+![Illustration: a feed of four posts, two of them an ad and a suggestion. With LibreFeed only the two posts from followed accounts remain. Beside it, the settings popup.](store/images/screenshot-1.png)
+
+## What it hides
+
+| Filter | What goes away |
+|---|---|
+| **Suggested posts** | Posts from accounts you don't follow |
+| **Collabs with strangers** | Joint posts that include someone you don't follow |
+| **Ads** | Ads in the feed and in stories |
+| **Suggested people** | "Suggested for you" in the feed, the sidebar and on profiles |
+| **Reels tab** | The tab, and Reels from strangers. A Reel a friend sends you still plays |
+| **Explore grid** | The grid. Search keeps working |
+
+All six are on from the start, and each has its own checkbox. You can also have Home open on Instagram's Following feed, which shows the newest posts first, without stories.
 
 ## Install
 
@@ -15,7 +32,7 @@ Both stores are still reviewing LibreFeed. The links open once it is approved. U
 
 ### Install from the ZIP
 
-[Download the unsigned ZIP](https://oxedom.github.io/LibreFeed/downloads/librefeed-0.5.3-source.zip) and unzip it, or use the `extension/` folder from this repo. No build needed.
+Download the Chrome or Firefox ZIP from the [latest release](https://github.com/oxedom/LibreFeed/releases/latest) and unzip it, or use the `extension/` folder from this repo. No build needed.
 
 - **Chrome** — Open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the folder.
 - **Firefox** — In `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `manifest.json`. It lasts until restart.
@@ -26,6 +43,22 @@ Reload Instagram. Open the yellow colander to change filters or check counts.
 
 Until the store page opens, this requires a Mozilla-signed `.xpi`. In **Settings → About Firefox**, tap the logo five times, then choose **Settings → Install Extension from File**. Use Instagram in Firefox.
 
-[How it works and development](DEVELOPING.md) · [Design system](https://oxedom.github.io/LibreFeed/branding/) · [Screenshots](store/images)
+## Private by design
 
-Independent of Instagram and Meta. Inspired by [F.B. Purity](https://www.fbpurity.com/).
+- **Nothing leaves your browser.** No servers, tracking or extra account. LibreFeed makes no network requests of its own.
+- **It asks for little.** Storage for your settings and counts, and access to `www.instagram.com`. No other site.
+- **You can check it.** The code is small, not minified and has no dependencies. The ZIPs can be rebuilt from source with [`store/package.sh`](store/package.sh).
+
+## How it works
+
+Instagram sends your browser a list of posts, and each one says whether it is an ad and whether you follow its author. LibreFeed removes the unwanted ones from that list before Instagram draws the page. It doesn't look at label text, so it works in any language.
+
+When Instagram changes its site, something may slip through until LibreFeed is updated. The Instagram app is not affected. [More about how it works](DEVELOPING.md).
+
+## Contribute
+
+Did something slip through? [Tell us](https://github.com/oxedom/LibreFeed/issues/new/choose). That is the most useful help there is. To fix it yourself, read [CONTRIBUTING.md](CONTRIBUTING.md). There is nothing to build.
+
+[Development](DEVELOPING.md) · [Design system](https://oxedom.github.io/LibreFeed/branding/) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+
+[MIT license](LICENSE). Independent of Instagram and Meta. Inspired by [F.B. Purity](https://www.fbpurity.com/).

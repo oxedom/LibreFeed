@@ -31,6 +31,21 @@ Open [index.html](index.html) locally for the project page or [branding/index.ht
 
 Run `store/package.sh` with `jq`, `zip` and `sha256sum` installed to make the unsigned source, [Chrome](store/chrome/listing.md) and [Firefox](store/firefox/listing.md) ZIPs in `web-ext-artifacts/`. Each browser ZIP omits the other browser’s manifest settings. This command does not submit anything.
 
+## Releasing
+
+1. Raise `version` in `extension/manifest.json` and `package.json`.
+2. Add the changes to [CHANGELOG.md](CHANGELOG.md), under a heading like the others.
+3. Run `store/package.sh` and replace the ZIP in `downloads/` with the new `-source.zip`.
+4. In `index.html`, update the download link, version, size, date, changelog and SHA-256.
+5. Commit and push. When the tests pass, tag that commit:
+
+```sh
+git tag -a v0.5.4 -m 'LibreFeed 0.5.4'
+git push origin v0.5.4
+```
+
+The [release workflow](.github/workflows/release.yml) checks the tag against the manifest, runs the tests, checks that the ZIP in `downloads/` matches the source and publishes the Chrome and Firefox ZIPs with the changelog entry. The stores are separate: see the [Chrome](store/chrome/listing.md) and [Firefox](store/firefox/listing.md) listings.
+
 ## Signing
 
 Create API credentials at [addons.mozilla.org](https://addons.mozilla.org/developers/addon/api/key/), then run this in a terminal. Mozilla signs each version number once, so raise `version` in `extension/manifest.json` first.

@@ -1,0 +1,70 @@
+name: Something slipped through
+description: You see something LibreFeed should hide, or it hid something it should keep.
+labels: [filter]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out names, usernames and faces of people who haven't agreed to be here.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What happened?
+      options:
+        - It showed something it should hide
+        - It hid something it should keep
+    validations:
+      required: true
+  - type: dropdown
+    id: filter
+    attributes:
+      label: Which filter?
+      multiple: true
+      options:
+        - Suggested posts
+        - Collabs with strangers
+        - Ads
+        - Suggested people
+        - Reels
+        - Explore
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: place
+    attributes:
+      label: Where on Instagram?
+      multiple: true
+      options:
+        - Home feed
+        - Stories
+        - Sidebar
+        - A profile
+        - Reels
+        - Explore or search
+        - Somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Firefox
+        - Firefox for Android
+        - Another browser (say which below)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: LibreFeed version
+      description: Shown at the top right of the popup.
+      placeholder: 0.5.3
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What does the item look like? Does it come back after a reload? A cropped screenshot helps.
