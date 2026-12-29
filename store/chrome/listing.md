@@ -1,0 +1,95 @@
+# Chrome Web Store listing
+
+Paste these into the [developer dashboard](https://chrome.google.com/webstore/devconsole).
+
+## Package
+
+`web-ext-artifacts/instablock-0.3.1.zip` (create it with `pnpm build`). The name and short summary come from the manifest.
+
+## Store listing
+
+**Description**
+
+```
+See only the people you follow on Instagram.
+
+InstaBlock removes everything you didn't ask for from instagram.com, before it appears on the page:
+
+• Suggested posts from accounts you don't follow
+• Collabs with strangers: "friend and someone you don't follow"
+• Ads in the feed and in stories
+• Suggested people in the sidebar and on profiles
+• The Reels tab
+• The Explore grid (search keeps working)
+
+Your friends' posts, Reels and stories stay. So do your messages, search and profile pages.
+
+Each item has its own switch, so you decide what goes. You can also open Instagram on the Following feed, newest first.
+
+PRIVATE
+InstaBlock has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
+
+OPEN SOURCE
+Read the code or report a problem: https://github.com/oxedom/InstaBlock
+
+GOOD TO KNOW
+• It works on the Instagram website, not in the mobile app.
+• When Instagram changes its site, something may slip through until InstaBlock is updated.
+
+InstaBlock is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
+```
+
+| Field | Value |
+|---|---|
+| Category | Social Networking (or the closest one offered) |
+| Language | English |
+| Store icon | `extension/icons/128.png` |
+| Screenshots | `store/chrome/screenshot-1.png` to `screenshot-4.png`, in order |
+| Small promo tile | `store/chrome/promo-small.png` |
+| Marquee promo tile | `store/chrome/promo-marquee.png` |
+| Homepage URL | https://github.com/oxedom/InstaBlock |
+| Support URL | https://github.com/oxedom/InstaBlock/issues |
+| Mature content | No |
+
+## Privacy
+
+**Single purpose**
+
+```
+Hide content from accounts the user does not follow, and ads, on instagram.com.
+```
+
+**Justification: storage**
+
+```
+Saves the user's on/off choice for each filter, and running totals of how many posts and ads were hidden, which are shown in the popup.
+```
+
+**Justification: host permission (https://www.instagram.com/*)**
+
+```
+The extension only works on instagram.com. It needs to run there to remove suggested posts, ads and other unwanted items from the page, and to reload the open Instagram tab when the user changes a setting. It does not run on any other site.
+```
+
+**Remote code:** No, I am not using remote code.
+
+**Data usage:** Google asks for disclosure even when data never leaves the device. Tick:
+
+- **Website content**: it reads Instagram's feed data to decide what to hide.
+- **Personally identifiable information**: it reads the user's numeric Instagram ID so their own posts are never hidden.
+
+Then tick all three certifications. They are accurate: nothing is sold, used for unrelated purposes, or used for credit decisions.
+
+**Privacy policy URL:** https://github.com/oxedom/InstaBlock/blob/main/PRIVACY.md
+
+## Distribution
+
+Free, public, all regions.
+
+## Notes for the reviewer (if there is a field for them)
+
+```
+Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Turn a switch off in the popup and press "Reload Instagram to apply" to see the hidden items return.
+
+page.js runs in the page's main world and wraps JSON.parse, because the feed items have to be removed from Instagram's data before the page displays them. The code is not minified and loads nothing remotely.
+```
