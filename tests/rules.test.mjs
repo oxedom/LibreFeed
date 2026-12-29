@@ -42,12 +42,28 @@ test('each toggle only affects its own kind', () => {
   assert.deepEqual(codes(p), ['friend', 'suggested_users', 'end_of_feed_demarcator']);
 });
 
-test('collab posts stay when any co-author is followed', () => {
+test('mixed collabs are hidden, whoever posted them', () => {
+  const page = () => feed(
+    { media: media('all-friends', true, { coauthor_producers: [user('b', true)] }) },
+    { media: media('friend-and-stranger', true, { coauthor_producers: [user('x', false)] }) },
+    { media: media('stranger-and-friend', false, { coauthor_producers: [user('b', true)] }) },
+    { media: media('mine', false, { user: user('42', false), coauthor_producers: [user('x', false)] }) },
+    { media: media('unknown', true, { coauthor_producers: [{ pk: '9' }] }) },
+  );
+  let p = page();
+  assert.deepEqual(run(p, {}, { viewerId: '42' }), { collabs: 2 });
+  assert.deepEqual(codes(p), ['all-friends', 'mine', 'unknown']);
+  p = page();
+  assert.deepEqual(run(p, { collabs: false }, { viewerId: '42' }), {});
+  assert.equal(codes(p).length, 5);
+});
+
+test('with the collab toggle off, one followed co-author is enough', () => {
   const p = feed(
     { media: media('collab', false, { coauthor_producers: [user('x', false), user('friend', true)] }) },
     { media: media('strangers', false, { coauthor_producers: [user('x', false)] }) },
   );
-  run(p);
+  run(p, { collabs: false });
   assert.deepEqual(codes(p), ['collab']);
 });
 

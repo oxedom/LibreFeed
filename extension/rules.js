@@ -2,6 +2,7 @@
 globalThis.__instaBlockRules = (() => {
   const DEFAULTS = Object.freeze({
     suggested: true, // posts from accounts you don't follow
+    collabs: true,   // "friend and stranger" posts: joint posts with anyone you don't follow
     ads: true,       // feed and story ads
     people: true,    // "Suggested for you" accounts
     reels: true,     // Reels tab, and unconnected Reels in the viewer
@@ -18,16 +19,27 @@ globalThis.__instaBlockRules = (() => {
 
   const mightMatch = (text) => text.length > 100 && NEEDLE.test(text);
 
+  const authors = (media) => [media.user, ...(media.coauthor_producers || [])].filter(Boolean);
+  const isViewer = (p, ctx) => Boolean(ctx.viewerId) && String(p.pk ?? p.id) === ctx.viewerId;
+
   // Shown because of someone you follow: the author, a co-author, or you.
   // Missing follow data counts as connected, so a schema change shows too much rather than hiding friends.
   function isConnected(media, ctx) {
-    const people = [media.user, ...(media.coauthor_producers || [])].filter(Boolean);
+    const people = authors(media);
     if (!people.length) return true;
     return people.some((p) => {
-      if (ctx.viewerId && String(p.pk ?? p.id) === ctx.viewerId) return true;
+      if (isViewer(p, ctx)) return true;
       const following = p.friendship_status?.following;
       return following === undefined || following === null ? p === media.user : following;
     });
+  }
+
+  // A joint post where at least one account is known not to be followed. Your own collabs never count.
+  function isMixedCollab(media, ctx) {
+    const people = authors(media);
+    return people.length > 1
+      && !people.some((p) => isViewer(p, ctx))
+      && people.some((p) => p.friendship_status?.following === false);
   }
 
   // Returns the kind of junk a feed item is, or null to keep it.
@@ -37,7 +49,10 @@ globalThis.__instaBlockRules = (() => {
     if (node.suggested_users) return 'people';
     if (node.stories_netego || node.bloks_netego) return 'suggested';
     const media = node.media || node.explore_story?.media;
-    if (media) return isConnected(media, ctx) ? null : 'suggested';
+    if (media) {
+      if (!isConnected(media, ctx)) return 'suggested';
+      return isMixedCollab(media, ctx) ? 'collabs' : null;
+    }
     return node.explore_story ? 'suggested' : null;
   }
 
@@ -62,9 +77,10 @@ globalThis.__instaBlockRules = (() => {
     conn.edges = conn.edges.filter((e) => {
       const media = e?.node?.media;
       // Keep the Reel you actually opened (e.g. from a DM), whoever made it.
-      if (!media || (ctx.openCode && media.code === ctx.openCode) || isConnected(media, ctx)) return true;
-      count('reels');
-      return false;
+      if (!media || (ctx.openCode && media.code === ctx.openCode)) return true;
+      const kind = !isConnected(media, ctx) ? 'reels' : s.collabs && isMixedCollab(media, ctx) ? 'collabs' : null;
+      if (kind) count(kind);
+      return !kind;
     });
     // Reels are nearly all unconnected. Stop here instead of paging forever through filtered-out results.
     if (conn.page_info) conn.page_info.has_next_page = false;

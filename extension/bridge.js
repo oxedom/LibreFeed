@@ -10,6 +10,8 @@
     } catch { return; }
     clearTimeout(timer);
     timer = setTimeout(async () => {
+      // After the extension reloads or updates, tabs that were already open keep this old copy, which can't save.
+      if (!chrome.runtime?.id) return;
       const batch = pending;
       pending = {};
       const { stats = {} } = await chrome.storage.local.get('stats');

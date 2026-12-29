@@ -7,6 +7,7 @@ A browser extension that makes instagram.com show only people you follow. Works 
 | Toggle | Hides | Default |
 |---|---|---|
 | Suggested posts | Feed posts where neither the author nor a co-author is someone you follow | on |
+| Collabs with strangers | Joint posts ("friend **and** someone") unless you follow every account on them. Your own collabs stay | on |
 | Ads | Feed ads and story ads | on |
 | Suggested people | The sidebar box, similar accounts on profiles, `/explore/people/` | on |
 | Reels tab | The tab and `/reels/`. A Reel you open directly still plays, without the endless feed after it | on |

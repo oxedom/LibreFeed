@@ -4,8 +4,8 @@ const reload = document.querySelector('#reload');
 
 chrome.storage.local.get(['settings', 'stats']).then(({ settings, stats = {} }) => {
   for (const [key, on] of Object.entries({ ...DEFAULTS, ...settings })) form.elements[key].checked = on;
-  const posts = (stats.suggested || 0) + (stats.reels || 0);
-  document.querySelector('#stats').textContent = `Hidden so far: ${posts} suggested, ${stats.ads || 0} ads`;
+  const posts = (stats.suggested || 0) + (stats.collabs || 0) + (stats.reels || 0);
+  document.querySelector('#stats').textContent = `Hidden so far: ${posts} posts, ${stats.ads || 0} ads`;
 });
 
 form.addEventListener('change', async () => {
