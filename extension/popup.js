@@ -1,4 +1,4 @@
-const { DEFAULTS } = globalThis.__instaPurgeRules;
+const { DEFAULTS } = globalThis.__instaBlockRules;
 const form = document.querySelector('form');
 const reload = document.querySelector('#reload');
 

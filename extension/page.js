@@ -1,13 +1,13 @@
 // Runs in Instagram's own JS world before any of its code, so junk is removed before it is ever rendered.
 (() => {
-  const rules = globalThis.__instaPurgeRules;
-  delete globalThis.__instaPurgeRules;
+  const rules = globalThis.__instaBlockRules;
+  delete globalThis.__instaBlockRules;
 
   const nativeParse = JSON.parse;
   const settings = { ...rules.DEFAULTS };
   try {
     // bridge.js mirrors the extension's settings here, because this world needs them synchronously.
-    Object.assign(settings, nativeParse(localStorage.getItem('instapurge') || '{}'));
+    Object.assign(settings, nativeParse(localStorage.getItem('instablock') || '{}'));
   } catch { /* unreadable: keep the defaults */ }
 
   const viewerId = () => document.cookie.match(/(?:^|;\s*)ds_user_id=(\d+)/)?.[1];
@@ -26,21 +26,21 @@
           ctx.openCode = location.pathname.match(/^\/reels?\/([^/]+)/)?.[1];
           rules.clean(out, settings, ctx, (kind) => { hidden[kind] = (hidden[kind] || 0) + 1; });
           if (Object.keys(hidden).length) {
-            document.dispatchEvent(new CustomEvent('instapurge:hidden', { detail: JSON.stringify(hidden) }));
+            document.dispatchEvent(new CustomEvent('instablock:hidden', { detail: JSON.stringify(hidden) }));
           }
         }
       } catch (e) {
-        console.warn('[instapurge] filter failed, showing the page unfiltered', e);
+        console.warn('[instablock] filter failed, showing the page unfiltered', e);
       }
       return out;
     },
   });
 
   // --- Leftover page furniture (hide.css) ---------------------------------------------------------
-  const markPath = () => document.documentElement?.setAttribute('data-instapurge-path', location.pathname);
+  const markPath = () => document.documentElement?.setAttribute('data-instablock-path', location.pathname);
   const mark = () => {
     for (const [key, on] of Object.entries(settings)) {
-      if (on) document.documentElement.setAttribute(`data-instapurge-${key}`, '');
+      if (on) document.documentElement.setAttribute(`data-instablock-${key}`, '');
     }
     markPath();
   };

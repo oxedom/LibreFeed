@@ -1,5 +1,5 @@
 // What to hide. Pure functions over Instagram's own JSON: no DOM, no network, no text matching.
-globalThis.__instaPurgeRules = (() => {
+globalThis.__instaBlockRules = (() => {
   const DEFAULTS = Object.freeze({
     suggested: true, // posts from accounts you don't follow
     ads: true,       // feed and story ads

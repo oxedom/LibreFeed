@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 (0, eval)(readFileSync(new URL('../extension/rules.js', import.meta.url), 'utf8'));
-const { DEFAULTS, clean, mightMatch, reroute } = globalThis.__instaPurgeRules;
+const { DEFAULTS, clean, mightMatch, reroute } = globalThis.__instaBlockRules;
 
 const FEED = 'xdt_api__v1__feed__timeline__connection';
 const REELS = 'xdt_api__v1__clips__home__connection_v2';
