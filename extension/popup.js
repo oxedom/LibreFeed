@@ -15,7 +15,7 @@ form.addEventListener('change', async () => {
 });
 
 reload.addEventListener('click', async () => {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (tab) await chrome.tabs.reload(tab.id);
+  const tabs = await chrome.tabs.query({ active: true, url: 'https://www.instagram.com/*' });
+  await Promise.all(tabs.map((tab) => chrome.tabs.reload(tab.id)));
   window.close();
 });

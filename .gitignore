@@ -3,3 +3,6 @@ node_modules/
 *.pem
 .env*
 .DS_Store
+web-ext-artifacts/
+*.xpi
+.amo-upload-uuid

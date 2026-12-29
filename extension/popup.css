@@ -7,3 +7,13 @@ label { display: flex; align-items: center; justify-content: space-between; gap:
 small { display: block; font-size: 12px; color: var(--dim); }
 input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #1a7f4b; }
 button { width: 100%; margin-top: 10px; padding: 9px; border: 0; border-radius: 6px; background: #1a7f4b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Firefox for Android opens the popup as a full-width sheet. */
+@media (pointer: coarse) {
+  body { width: auto; font-size: 16px; }
+  h1 { font-size: 20px; }
+  h2, p, small { font-size: 14px; }
+  label { padding: 12px 0; }
+  input { width: 24px; height: 24px; }
+  button { padding: 14px; }
+}
