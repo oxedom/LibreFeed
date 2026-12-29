@@ -4,7 +4,7 @@ One listing covers Firefox on desktop and Android. There are two ways to submit 
 
 ## From the terminal
 
-Uses `metadata.json`, so there is nothing to paste. Needs [API credentials](https://addons.mozilla.org/developers/addon/api/key/), entered as described under "Signing" in the README. **This makes the listing public** once Mozilla approves it.
+Uses `metadata.json`, so there is nothing to paste. Needs [API credentials](https://addons.mozilla.org/developers/addon/api/key/), entered as described in [the signing instructions](../../DEVELOPING.md#signing). **This makes the listing public** once Mozilla approves it.
 
 ```sh
 pnpm run publish:firefox
@@ -14,7 +14,7 @@ Then add the screenshots on the add-on's page at [addons.mozilla.org](https://ad
 
 ## On the website
 
-[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.5.1-firefox.zip` (create it with `store/package.sh`).
+[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.5.2-firefox.zip` (create it with `store/package.sh`).
 
 | Field | Value |
 |---|---|
@@ -56,7 +56,7 @@ You can still search, read messages, view profiles and play a Reel sent by a fri
 
 Each filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.
 
-Open the popup for hidden post and ad counts. Expand Hidden items by day for totals across all filters and a 30-day chart. Counts stay on your device. An item can count twice if Instagram sends it again.
+Select the counter for a 30-day chart. Counts stay on your device.
 
 **Desktop and Android**
 Works in Firefox on your computer and in Firefox for Android. On a phone, use instagram.com in Firefox: extensions can't change the Instagram app.

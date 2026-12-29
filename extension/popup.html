@@ -11,12 +11,11 @@
   <code id="version"></code>
 </header>
 <main>
-  <p id="counter" class="sunken">Hidden so far: <b id="posts">0 posts</b>, <b id="ads">0 ads</b></p>
   <form>
     <fieldset>
-      <legend>Hide on Instagram</legend>
+      <legend>Hide</legend>
       <label class="check"><input type="checkbox" name="suggested" checked>Suggested posts</label>
-      <label class="check"><input type="checkbox" name="collabs" checked><span>Collabs with strangers<small>Friend and someone you don't follow</small></span></label>
+      <label class="check"><input type="checkbox" name="collabs" checked><span>Collabs with strangers<small>Includes someone you don't follow</small></span></label>
       <label class="check"><input type="checkbox" name="ads" checked>Ads</label>
       <label class="check"><input type="checkbox" name="people" checked>Suggested people</label>
       <label class="check"><input type="checkbox" name="reels" checked>Reels tab</label>
@@ -24,13 +23,13 @@
     </fieldset>
     <fieldset>
       <legend>Home</legend>
-      <label class="check"><input type="checkbox" name="following"><span>Open the Following feed<small>Newest first, but without stories</small></span></label>
+      <label class="check"><input type="checkbox" name="following"><span>Open the Following feed<small>Newest first, no stories</small></span></label>
     </fieldset>
   </form>
   <button class="primary" id="reload" hidden>Reload Instagram to apply</button>
   <p id="message" role="status"></p>
   <details>
-    <summary><img src="chart.svg" width="16" height="16" alt="">Hidden items by day</summary>
+    <summary><img src="chart.svg" width="16" height="16" alt=""><span id="counter">Hidden so far: <b id="posts">0 posts</b>, <b id="ads">0 ads</b></span></summary>
     <dl>
       <div><dt>Today</dt><dd id="today"></dd></div>
       <div><dt>Last 7 days</dt><dd id="week"></dd></div>

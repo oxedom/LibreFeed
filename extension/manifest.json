@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LibreScroll",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "See only people you follow on Instagram. Hide suggestions, ads, collabs with strangers, the Reels tab and the Explore grid.",
   "minimum_chrome_version": "111",
   "browser_specific_settings": {

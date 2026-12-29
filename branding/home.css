@@ -1,0 +1,62 @@
+body {
+  width: min(774px, 90%); margin: clamp(18px, 6vh, 64px) auto;
+  background: #fcfbf8; line-height: 1.5; overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) { body { background: var(--desk) } }
+header, nav, nav a, .download, summary, footer { display: flex; align-items: center }
+header { gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--edge) }
+h1 { margin: 0; font-size: 25px; letter-spacing: -.8px }
+nav { margin-left: auto; gap: 24px }
+nav a { gap: 6px }
+main {
+  display: grid; grid-template-columns: 1fr 280px; gap: clamp(25px, 6vw, 60px);
+  padding: 32px 0; align-items: start;
+}
+.lake { display: block; width: 100%; height: auto; border-radius: 2px }
+h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.4px; margin: 20px 0 6px }
+p, figure { margin: 0 }
+section > p { max-width: 45ch; font-size: 15px }
+.download { margin: 21px 0; gap: 18px; line-height: 1.4; flex-wrap: wrap }
+.download a { min-height: 40px; text-decoration: none; padding-inline: 20px }
+section details { border-top: 1px solid var(--rule) }
+summary { color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
+section summary { min-height: 35px; font-weight: bold; display: grid; grid-template-columns: 10px 1fr auto; gap: 6px; text-decoration: none }
+section summary::before {
+  content: ""; width: 6px; height: 6px; border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg);
+}
+section details[open] summary::before { transform: rotate(45deg) }
+summary small { font-weight: normal; text-align: right }
+summary:hover { text-decoration: underline }
+details p { padding: 4px 0 14px }
+picture img { display: block; max-width: 100%; margin: auto; outline: 1px solid var(--edge) }
+figcaption { text-align: center; color: var(--muted); font-size: 12px; margin-top: 10px }
+footer {
+  border-top: 1px solid var(--edge); padding-top: 14px; gap: 8px 20px;
+  flex-wrap: wrap; font-size: 13px; color: var(--muted);
+}
+footer p:first-child { margin-right: auto }
+footer details { display: contents }
+footer details::details-content { order: 1; flex-basis: 100% }
+footer details:not([open])::details-content { display: none }
+footer details p { order: 1; flex-basis: 100%; padding: 4px 0; color: var(--ink) }
+footer details[open] summary { color: var(--ink); font-weight: bold }
+@media (max-width: 760px) {
+  body { max-width: 480px; margin-top: 18px }
+  main { grid-template-columns: minmax(0,1fr); padding: 20px 0 }
+  header { gap: 7px; padding-bottom: 10px }
+  header > img { width: 38px; height: 38px }
+  h1 { font-size: 21px }
+  nav { gap: 12px; font-size: 13px }
+  nav img { display: none }
+  footer > p { width: 100% }
+}
+@media (max-width: 365px) {
+  header { flex-wrap: wrap }
+  nav { margin-left: 0 }
+  .download { gap: 10px }
+  .download a { padding-inline: 10px }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  nav a, summary, section summary, .download a { min-height: 44px }
+}

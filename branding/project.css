@@ -7,7 +7,6 @@ body {
 .mast { display: flex; align-items: center; gap: 16px; padding: 12px 28px; border-bottom: 1px solid var(--edge) }
 .mast h1 { margin: 0; line-height: 1.2; font-size: 32px; letter-spacing: -.8px }
 .mast p { margin: 2px 0 0; color: var(--muted); font-size: 15px }
-.prints { margin-left: auto }
 nav { padding: 3px 16px }
 nav a { display: flex; gap: 7px; align-items: center; padding: 4px 12px }
 nav a:last-child { margin-left: auto }
@@ -20,26 +19,17 @@ h2 { font-size: 19px }
 h3 { font-size: 15px }
 p { margin: 0 0 12px }
 p:last-child { margin-bottom: 0 }
-.intro { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 36px; align-items: start; padding-top: 28px }
-.intro h2 { font-size: 22px; margin-bottom: 14px }
-.intro p { font-size: 15px }
 figure { text-align: center; margin: 0; min-width: 0 }
 picture img { display: block; max-width: 100%; margin: auto; outline: 1px solid var(--outline) }
 figcaption, time { color: var(--muted); font-size: 13px; margin-top: 6px; font-weight: normal }
-#install { margin-top: 18px; padding: 10px 18px 18px; background: var(--face) }
 legend { font-size: 15px }
-#install p { font-size: 14px; margin: 10px 0 }
 .download { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; line-height: 1.4 }
 .download a { min-height: 40px }
 .checksum { margin: 7px 0; font-size: 13px }
-summary { color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }
 table { border: 1px solid var(--edge); border-collapse: collapse; width: 100%; background: var(--paper); text-align: left }
 td, th { padding: 6px 10px; border: solid 1px var(--rule) }
 tbody tr:nth-child(even) { background: var(--well) }
 thead { background: linear-gradient(var(--top), var(--base)) }
-.instructions { display: grid; grid-template-columns: 175px 1fr; gap: 16px; margin: 16px 0 }
-dt { font-weight: bold }
-dd { margin: 0 }
 .notice { padding: 8px 12px; border: 1px solid var(--rule); border-left: 4px solid var(--chart); background: var(--well) }
 .notice b { margin-right: .5em }
 .warning { border-left-color: #c38611 }
@@ -51,11 +41,9 @@ pre { padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere }
 footer { margin: 3px; display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: center }
 footer span { margin-right: auto }
 @media(max-width: 800px) {
-  .prints { display: none }
   nav { padding-inline: 6px; gap: 0 }
   nav a, nav a:last-child { margin: 0; padding-inline: 8px }
   main { padding-inline: 18px }
-  .intro { gap: 20px }
 }
 @media(max-width: 700px) {
   body { width: 100%; margin: 0; border: 0 }
@@ -63,11 +51,6 @@ footer span { margin-right: auto }
   .mast img:first-child { width: 60px; height: 60px }
   .mast h1 { font-size: 25px }
   .mast p { font-size: 14px }
-  .intro, .instructions { grid-template-columns: minmax(0,1fr) }
-  .intro { gap: 26px }
-  .instructions { gap: 4px }
-  dd { margin-bottom: 10px }
-  #install { padding: 8px 10px 12px }
   td, th { padding: 5px }
 }
 @media(pointer: coarse) {

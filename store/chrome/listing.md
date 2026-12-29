@@ -4,7 +4,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 
 ## Package
 
-`web-ext-artifacts/librescroll-0.5.1-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
+`web-ext-artifacts/librescroll-0.5.2-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
 
 ## Store listing
 
@@ -26,7 +26,7 @@ You can still search, read messages, view profiles and play a Reel sent by a fri
 
 Each filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.
 
-Open the popup for hidden post and ad counts. Expand Hidden items by day for totals across all filters and a 30-day chart. Counts stay on your device. An item can count twice if Instagram sends it again.
+Select the counter for a 30-day chart. Counts stay on your device.
 
 PRIVATE
 LibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.

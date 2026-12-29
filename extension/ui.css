@@ -2,21 +2,22 @@
 :root {
   color-scheme: light dark;
   --desk: #dce1e5;
-  --face: #eeede9;
+  --face: #f5f5f1;
   --paper: #fff;
   --well: #f8f8f6;
-  --ink: #202327;
+  --ink: #202b37;
   --muted: #505861;
   --link: #164f99;
   --focus: #105cba;
   --on: #1a7f4b;
+  --tick: #1a7f4b;
   --on-edge: #105b35;
   --light: #fff;
-  --edge: #a1a5a8;
+  --edge: #b9bdbb;
   --outline: #72777b;
   --rule: #d5d6d3;
   --top: #fbfbfa;
-  --base: #dededa;
+  --base: #e6e7e3;
   --hover: #e1edf9;
   --chart: #496d90;
   --mono: Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
@@ -25,13 +26,14 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --desk: #202327;
-    --face: #34373b;
+    --face: #303337;
     --paper: #24272b;
     --well: #2c2f33;
     --ink: #f5f4f0;
     --muted: #c0c6cd;
     --link: #9dcbff;
     --focus: #9dcbff;
+    --tick: #84dfab;
     --on-edge: #a1c8ae;
     --light: #52565b;
     --edge: #191c20;
@@ -69,13 +71,9 @@ input[type=checkbox] {
   box-shadow: inset 0 1px var(--rule), 0 1px var(--light);
   background: var(--paper); cursor: pointer;
 }
-input:checked {
-  background: linear-gradient(var(--on), #166e40);
-  border-color: var(--on-edge); box-shadow: inset 0 1px #ffffff45, 0 1px var(--light);
-}
-input:checked::after {
+input[type=checkbox]:checked::after {
   content: ""; display: block; width: 55%; height: 29%; margin: 14% auto;
-  border: solid white; border-width: 0 0 2px 2px; transform: rotate(-45deg);
+  border: solid var(--tick); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg);
 }
 button, .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
@@ -116,5 +114,5 @@ button:disabled { cursor: default; color: var(--muted); background: var(--face);
 }
 @media (forced-colors: active) {
   input[type=checkbox] { appearance: auto }
-  input:checked::after { content: none }
+  input[type=checkbox]:checked::after { content: none }
 }

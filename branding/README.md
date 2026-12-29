@@ -11,9 +11,9 @@ Use a clean profile with the unpacked extension. Capture the popup body in light
 - First run uses empty storage.
 - Normal use shows 1,189 suggested posts, 15 collabs, 87 ads, 208 suggested people, 43 Reels and 120 Explore items.
 - For the changed state, check Open the Following feed.
-- For the breakdown, undo that change and expand Hidden items by day.
+- For the breakdown, undo that change and select the counter.
 
-Open the store artwork in a desktop browser with a light theme at 100% zoom and a viewport at least 1440px wide. Capture the element with ID `prints` at 2× on transparency, then `readme` at 2× for [header.png](header.png). Capture each store section at 1× and use its ID as the PNG filename in [store/images](../store/images). The first screenshot pairs two illustrated feeds with the actual settings popup. The other three show desktop states, the touch layout and counts.
+Open the store artwork in a desktop browser with a light theme at 100% zoom and a viewport at least 1440px wide. Capture `lake` at 1× for [lake.png](lake.png), then `readme` at 2× for [header.png](header.png). Capture each store section at 1× and use its ID as the PNG filename in [store/images](../store/images). The first screenshot pairs two illustrated feeds with the actual settings popup. The other three show desktop states, the touch layout and counts.
 
 ## Original image prompts
 
