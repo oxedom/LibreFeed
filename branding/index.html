@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibreScroll · Design system</title>
+<link rel="icon" href="../extension/icons/32.png">
+<link rel="stylesheet" href="../extension/ui.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="specimen.css">
+<header class="mast" id="top">
+  <img src="logo.png" width="80" height="80" alt="">
+  <div><h1>LibreScroll</h1><p>Design system · <code>0.5.1</code></p></div>
+</header>
+<nav class="toolbar" aria-label="Design system">
+  <a href="#identity"><img src="icons/book.svg" alt="">Identity</a>
+  <a href="#settings"><img src="../extension/chart.svg" width="22" height="22" alt="">Popup</a>
+  <a href="#controls"><img src="icons/folder.svg" alt="">Components</a>
+  <a href="../index.html">Project home</a>
+</nav>
+<main>
+  <section id="identity">
+    <h2>The kitchen colander</h2>
+    <p>Three objects let things through. The brass slot suggests mail. The funnel is easy to mistake for a filter command. The yellow colander has two handles and five holes that are still visible at toolbar size.</p>
+    <figure><img class="marks" src="marks.png" width="540" alt="Yellow enamel colander, brass mail slot and blue funnel."></figure>
+    <div class="icons">
+      <img src="../extension/icons/16.png" alt="16 pixels">
+      <img src="../extension/icons/22.png" alt="22 pixels">
+      <img src="../extension/icons/32.png" alt="32 pixels">
+      <img src="../extension/icons/48.png" alt="48 pixels">
+      <img src="../extension/icons/128.png" alt="128 pixels">
+    </div>
+    <p>Use the <a href="icons/colander-16.svg">simplified drawing</a> at 16px and the <a href="logo-source.png">enamel original</a> above that. Keep the name and object together in headers. Put the website being filtered in the settings legend.</p>
+      <div class="icons"><code>16px</code><img width="16" height="16" src="icons/download.svg" alt="download"><img width="16" height="16" src="icons/book.svg" alt="book"><img width="16" height="16" src="icons/lock.svg" alt="lock"><img width="16" height="16" src="icons/changes.svg" alt="changes"><img width="16" height="16" src="icons/folder.svg" alt="folder"><img width="16" height="16" src="icons/mail.svg" alt="mail"></div>
+      <div class="icons"><code>22px</code><img width="22" height="22" src="icons/download.svg" alt="download"><img width="22" height="22" src="icons/book.svg" alt="book"><img width="22" height="22" src="icons/lock.svg" alt="lock"><img width="22" height="22" src="icons/changes.svg" alt="changes"><img width="22" height="22" src="icons/folder.svg" alt="folder"><img width="22" height="22" src="icons/mail.svg" alt="mail"></div>
+      <div class="icons"><code>32px</code><img width="32" height="32" src="icons/download.svg" alt="download"><img width="32" height="32" src="icons/book.svg" alt="book"><img width="32" height="32" src="icons/lock.svg" alt="lock"><img width="32" height="32" src="icons/changes.svg" alt="changes"><img width="32" height="32" src="icons/folder.svg" alt="folder"><img width="32" height="32" src="icons/mail.svg" alt="mail"></div>
+    <p>Use 16px icons beside text, 22px in toolbars and 32px for the popup title. The six drawings use a dark outline, a small highlight and one shaded surface.</p>
+  </section>
+  <section>
+    <h2>Colour, type and spacing</h2>
+    <div class="palette">
+      <span style="--sample:var(--face)">Panel</span><span style="--sample:var(--paper)">Paper</span>
+      <span style="--sample:var(--ink)">Text</span><span style="--sample:var(--muted)">Note</span>
+      <span style="--sample:var(--link)">Link</span><span style="--sample:var(--on)">On / apply</span>
+    </div>
+    <p>Follow the system theme. Use <code>#1a7f4b</code> for checked controls and the main action. A 1px highlight sits above a raised surface or below a recessed one. Keep corners between 0 and 3px.</p>
+    <p>Use Tahoma, Verdana, DejaVu Sans or the device sans serif. Set desktop labels at 14px, notes at 12px and the title at 18px. Use 16px labels and 14px notes on touch screens. Reserve monospace for <code>versions</code>, checksums and code.</p>
+    <p>Give rows 6px of padding, leave 8px between groups and allow at least 44px for a touch target. See the <a href="../extension/ui.css">shared CSS</a> for colours and control states.</p>
+    <h3>Wording</h3>
+    <p>Label each checkbox with what it hides. Put exceptions directly below it. For example, “Explore grid” is followed by “Search keeps working”. Use a verb on a button and name the site it affects.</p>
+  </section>
+  <section id="settings">
+    <h2>Popup states</h2>
+    <p>These captures use sample counts. The desktop popup is 280px wide. The Android preview uses a 390px touch viewport. Open an image to inspect either theme at full size.</p>
+    <div class="tabs">
+      <input type="radio" name="surface" id="desktop" checked><label for="desktop">Desktop</label>
+      <input type="radio" name="surface" id="android"><label for="android">Firefox for Android</label>
+      <div class="gallery desktop">
+      <figure>
+        <figcaption>First run</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/desktop-first-dark.png">
+          <img width="280" src="popup/desktop-first-light.png" alt="All six filters checked and zero counts.">
+        </picture>
+        <a href="popup/desktop-first-light.png">Light</a> · <a href="popup/desktop-first-dark.png">Graphite</a>
+      </figure>
+      <figure>
+        <figcaption>Normal use</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/desktop-normal-dark.png">
+          <img width="280" src="popup/desktop-normal-light.png" alt="1,204 posts and 87 ads hidden.">
+        </picture>
+        <a href="popup/desktop-normal-light.png">Light</a> · <a href="popup/desktop-normal-dark.png">Graphite</a>
+      </figure>
+      <figure>
+        <figcaption>After a change</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/desktop-changed-dark.png">
+          <img width="280" src="popup/desktop-changed-light.png" alt="Following feed enabled and reload button visible.">
+        </picture>
+        <a href="popup/desktop-changed-light.png">Light</a> · <a href="popup/desktop-changed-dark.png">Graphite</a>
+      </figure>
+      <figure>
+        <figcaption>Daily counts with the chart expanded</figcaption>
+        <a href="popup/desktop-counts-light.png">Light</a> · <a href="popup/desktop-counts-dark.png">Graphite</a>
+      </figure>
+      </div>
+      <div class="gallery android">
+      <figure>
+        <figcaption>First run</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/android-first-dark.png">
+          <img width="390" src="popup/android-first-light.png" alt="All six filters checked and zero counts.">
+        </picture>
+        <a href="popup/android-first-light.png">Light</a> · <a href="popup/android-first-dark.png">Graphite</a>
+      </figure>
+      <figure>
+        <figcaption>Normal use</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/android-normal-dark.png">
+          <img width="390" src="popup/android-normal-light.png" alt="1,204 posts and 87 ads hidden.">
+        </picture>
+        <a href="popup/android-normal-light.png">Light</a> · <a href="popup/android-normal-dark.png">Graphite</a>
+      </figure>
+      <figure>
+        <figcaption>After a change</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/android-changed-dark.png">
+          <img width="390" src="popup/android-changed-light.png" alt="Following feed enabled and reload button visible.">
+        </picture>
+        <a href="popup/android-changed-light.png">Light</a> · <a href="popup/android-changed-dark.png">Graphite</a>
+      </figure>
+      <figure>
+        <figcaption>Daily counts</figcaption>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="popup/android-counts-dark.png">
+          <img width="390" src="popup/android-counts-light.png" alt="Breakdown of hidden items and chart expanded.">
+        </picture>
+        <a href="popup/android-counts-light.png">Light</a> · <a href="popup/android-counts-dark.png">Graphite</a>
+      </figure>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <h2>Controls and feedback</h2>
+    <div class="sample">
+      <fieldset>
+        <legend>Hide on Instagram</legend>
+        <label class="check"><input type="checkbox" checked><span>Explore grid<small>Search keeps working</small></span></label>
+        <label class="check"><input type="checkbox">Reels tab</label>
+      </fieldset>
+      <div class="buttons">
+        <button type="button">Normal</button><button class="hovered" type="button">Hover</button>
+        <button class="pressed" type="button">Pressed</button><button class="focused" type="button">Focused</button>
+        <button disabled>Disabled</button>
+      </div>
+      <p class="sunken status">Settings saved on this device.</p>
+    </div>
+    <p>These sample controls don’t change the extension. Tab moves focus between controls. Space checks a box and the arrow keys select a tab.</p>
+    <aside class="notice"><b>Information</b> Search keeps working.</aside>
+    <aside class="notice warning"><b>Warning</b> The Following feed has no stories row.</aside>
+    <aside class="notice error"><b>Error</b> Could not save your settings. Reopen LibreScroll to try again.</aside>
+  </section>
+  <section>
+    <h2>Files and versions</h2>
+    <table>
+      <thead><tr><th>Browser</th><th>Minimum version</th><th>Installation</th></tr></thead>
+      <tbody>
+        <tr><td>Chrome</td><td><code>111</code></td><td><a href="../index.html#chrome">Load unpacked</a></td></tr>
+        <tr><td>Firefox</td><td><code>140</code></td><td><a href="../index.html#firefox">Temporary add-on</a></td></tr>
+        <tr><td>Firefox for Android</td><td><code>142</code></td><td><a href="../index.html#android">Signed copy</a></td></tr>
+      </tbody>
+    </table>
+    <div class="sample">
+      <div class="download"><a class="button primary" download href="../downloads/librescroll-0.5.1-source.zip">Download source ZIP</a><code>0.5.1</code> 39.3 KiB</div>
+      <div class="checksum">SHA-256 <code>86b85dddfbd93f076ef5bfcdf81734d71b880d053df8577d93cd01c716ef8d4c</code></div>
+    </div>
+    <article class="change"><h3><code>0.5.1</code> <time datetime="2026-12-29">29 December 2026</time></h3>
+      <p>Added daily counts and a dark theme.</p>
+    </article>
+    <pre><code>node --test tests/*.test.mjs</code></pre>
+    <fieldset class="about sample">
+      <legend>About LibreScroll</legend>
+      <img width="64" src="logo.png" alt="">
+      <div><b>LibreScroll</b> <code>0.5.1</code><br>Free browser extension for instagram.com.<br>
+      <a href="https://github.com/oxedom/LibreScroll">Source code</a> · <a href="../LICENSE">MIT license</a></div>
+    </fieldset>
+  </section>
+</main>
+<footer class="status sunken"><span>LibreScroll · Design system</span><a href="../index.html">Project home</a><a href="#top">Back to top</a></footer>
+</html>

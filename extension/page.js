@@ -12,7 +12,7 @@
 
   const viewerId = () => document.cookie.match(/(?:^|;\s*)ds_user_id=(\d+)/)?.[1];
 
-  const ctx = {}; // lives as long as the page: also counts consecutive empty feed pages
+  const ctx = {}; // lives as long as the page: also remembers empty feed pages and whether the sidebar was counted
 
   // --- Data -------------------------------------------------------------------------------------
   // Instagram parses both the JSON embedded in the page and every API response with JSON.parse.
@@ -24,7 +24,7 @@
           const hidden = {};
           ctx.viewerId = viewerId();
           ctx.openCode = location.pathname.match(/^\/reels?\/([^/]+)/)?.[1];
-          rules.clean(out, settings, ctx, (kind) => { hidden[kind] = (hidden[kind] || 0) + 1; });
+          rules.clean(out, settings, ctx, (kind, n = 1) => { if (n) hidden[kind] = (hidden[kind] || 0) + n; });
           if (Object.keys(hidden).length) {
             document.dispatchEvent(new CustomEvent('librescroll:hidden', { detail: JSON.stringify(hidden) }));
           }
@@ -66,7 +66,7 @@
     if (!to) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (location.pathname + location.search === to && scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' });
+    if (location.pathname + location.search === to && scrollY > 0) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     else location.assign(to);
   }, true);
 

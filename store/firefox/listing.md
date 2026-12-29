@@ -14,7 +14,7 @@ Then add the screenshots on the add-on's page at [addons.mozilla.org](https://ad
 
 ## On the website
 
-[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.4.1.zip` (create it with `pnpm build`).
+[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.5.1-firefox.zip` (create it with `store/package.sh`).
 
 | Field | Value |
 |---|---|
@@ -27,7 +27,7 @@ Then add the screenshots on the add-on's page at [addons.mozilla.org](https://ad
 | Experimental | No |
 | Requires payment | No |
 | Support website | https://github.com/oxedom/LibreScroll/issues |
-| Homepage | https://github.com/oxedom/LibreScroll |
+| Homepage | https://oxedom.github.io/LibreScroll/ |
 | License | MIT |
 | Privacy policy | Not required, because nothing is transmitted. You can still paste the text of `PRIVACY.md` |
 | Screenshots | `store/images/screenshot-1.png` to `screenshot-4.png`, in order |
@@ -43,7 +43,7 @@ See only people you follow on Instagram. Hides suggested posts, ads, collabs wit
 ```
 See only the people you follow on Instagram.
 
-LibreScroll removes everything you didn't ask for from instagram.com, before it appears on the page:
+On instagram.com, LibreScroll hides these items by default.
 
 * Suggested posts from accounts you don't follow
 * Collabs with strangers: "friend and someone you don't follow"
@@ -52,9 +52,11 @@ LibreScroll removes everything you didn't ask for from instagram.com, before it 
 * The Reels tab
 * The Explore grid (search keeps working)
 
-Your friends' posts, Reels and stories stay. So do your messages, search and profile pages.
+You can still search, read messages, view profiles and play a Reel sent by a friend.
 
-Each item has its own switch, so you decide what goes. You can also open Instagram on the Following feed, newest first.
+Each filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.
+
+Open the popup for hidden post and ad counts. Expand Hidden items by day for totals across all filters and a 30-day chart. Counts stay on your device. An item can count twice if Instagram sends it again.
 
 **Desktop and Android**
 Works in Firefox on your computer and in Firefox for Android. On a phone, use instagram.com in Firefox: extensions can't change the Instagram app.
@@ -74,7 +76,7 @@ LibreScroll is an independent project. It is not affiliated with, endorsed by or
 **Notes for reviewers**
 
 ```
-Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Turn a switch off in the popup and press "Reload Instagram to apply" to see the hidden items return.
+Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Uncheck a filter in the popup and press "Reload Instagram to apply" to see the hidden items return.
 
 page.js runs in the page's main world and wraps JSON.parse, because the feed items have to be removed from Instagram's data before the page displays them. The code is not minified, has no build step or dependencies, makes no network requests and loads nothing remotely.
 ```

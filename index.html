@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibreScroll · A free filter for Instagram</title>
+<meta name="description" content="See only people you follow on instagram.com. A free, open source extension for Chrome, Firefox and Firefox for Android.">
+<link rel="icon" href="extension/icons/32.png">
+<link rel="stylesheet" href="extension/ui.css">
+<link rel="stylesheet" href="branding/project.css">
+<header class="mast" id="top">
+  <img src="branding/logo.png" alt="" width="90" height="90">
+  <div><h1>LibreScroll</h1><p>Free, open source browser extension</p></div>
+  <img class="prints" src="branding/prints.png" width="292" height="80" alt="">
+</header>
+<nav class="toolbar" aria-label="Project">
+  <a href="#install"><img src="branding/icons/download.svg" alt="">Install</a>
+  <a href="#how"><img src="branding/icons/book.svg" alt="">How it works</a>
+  <a href="#privacy"><img src="branding/icons/lock.svg" alt="">Privacy</a>
+  <a href="#changes"><img src="branding/icons/changes.svg" alt="">Changelog</a>
+  <a href="https://github.com/oxedom/LibreScroll"><img src="branding/icons/folder.svg" alt="">Source code</a>
+</nav>
+<main>
+  <section class="intro">
+    <div>
+      <h2>See only people you follow on Instagram</h2>
+      <p>LibreScroll hides suggested posts, ads, collabs with strangers and suggested people on instagram.com. It also hides the Reels tab and the Explore grid.</p>
+      <p>You can still search, read messages and watch Reels your friends send you. Each filter has its own checkbox.</p>
+      <fieldset id="install">
+        <legend>Install LibreScroll</legend>
+        <div class="download">
+          <a class="button primary" download href="downloads/librescroll-0.5.1-source.zip">Download source ZIP</a>
+          <span><code>0.5.1</code> · 39.3 KiB<br><small>29 December 2026</small></span>
+        </div>
+        <details class="checksum"><summary>SHA-256 checksum</summary><code>86b85dddfbd93f076ef5bfcdf81734d71b880d053df8577d93cd01c716ef8d4c</code></details>
+        <p>The stores don’t have a listing yet. You can try the unsigned extension on a computer.</p>
+        <table aria-label="Installation by browser">
+          <tbody>
+            <tr><th scope="row"><a href="#chrome">Chrome</a></th><td>Load unpacked</td></tr>
+            <tr><th scope="row"><a href="#firefox">Firefox</a></th><td>Until Firefox restarts</td></tr>
+            <tr><th scope="row"><a href="#android">Firefox for Android</a></th><td>Signed copy required</td></tr>
+          </tbody>
+        </table>
+      </fieldset>
+    </div>
+    <figure>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="branding/popup/desktop-normal-dark.png">
+        <img width="280" src="branding/popup/desktop-normal-light.png" alt="LibreScroll popup with all six filters checked and Open the Following feed unchecked.">
+      </picture>
+      <figcaption>Desktop settings · sample counts</figcaption>
+    </figure>
+  </section>
+  <section id="instructions">
+    <h2>Installation instructions</h2>
+    <dl class="instructions">
+      <dt id="chrome">Chrome 111 or later</dt>
+      <dd>Unzip the <a href="#install">source ZIP</a>. Open <code>chrome://extensions</code>, turn on <b>Developer mode</b> and choose <b>Load unpacked</b>. Select the folder containing <code>manifest.json</code>.</dd>
+      <dt id="firefox">Firefox 140 or later</dt>
+      <dd>Open <code>about:debugging#/runtime/this-firefox</code>. Choose <b>Load Temporary Add-on</b> and select <code>manifest.json</code> in the unzipped folder. Firefox removes it at restart.</dd>
+      <dt id="android">Firefox for Android 142 or later</dt>
+      <dd>The ZIP won’t install on Android. You’ll need a Mozilla-signed copy. If you already have one, follow the <a href="https://github.com/oxedom/LibreScroll#firefox-for-android">installation steps for Android</a>.</dd>
+    </dl>
+    <aside class="notice"><b>After installation</b> <span>Reload Instagram in your browser. The extension can’t change the Instagram app.</span></aside>
+  </section>
+  <section id="how">
+    <h2>How it works</h2>
+    <p>As Instagram reads your feed, LibreScroll checks the author and co-authors against the follow information Instagram includes with each post. It removes matching items before the page displays them. If the author’s follow status is missing, the post normally stays.</p>
+    <p>Home keeps its stories row. For newest posts first, check <b>Open the Following feed</b>. That feed has no stories row. After a change, choose <b>Reload Instagram to apply</b>.</p>
+    <p>The post counter includes suggestions and hidden collabs. Ads count separately. If Instagram sends an item twice, it can count twice.</p>
+    <p>If Instagram changes how it sends posts, some items may slip through. You can <a href="https://github.com/oxedom/LibreScroll/issues">report a problem</a> without sharing your feed.</p>
+  </section>
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>LibreScroll has no servers, accounts or tracking. It reads your numeric Instagram ID in the tab to keep your own posts visible. Settings and counts stay in your browser. A copy of the settings is in Instagram’s local storage, where the site can read it.</p>
+    <a href="https://github.com/oxedom/LibreScroll/blob/main/PRIVACY.md">Read the privacy policy</a>
+  </section>
+  <section id="changes">
+    <h2>Changelog</h2>
+    <article class="change"><h3><code>0.5.1</code> <time datetime="2026-12-29">29 December 2026</time></h3>
+      <p>Added daily counts for the last 30 days, a new settings layout and a dark theme. Updated the feed filter to keep loading when a page contains only hidden items.</p>
+    </article>
+    <article class="change"><h3><code>0.4.1</code> <time datetime="2026-12-29">29 December 2026</time></h3>
+      <p>Prepared the Chrome and Firefox store listings under the LibreScroll name.</p>
+    </article>
+  </section>
+  <section id="source">
+    <h2>Source code and license</h2>
+    <p><a href="https://github.com/oxedom/LibreScroll">Browse the source</a> or copy it with Git. You can use, change and share LibreScroll under the <a href="https://github.com/oxedom/LibreScroll/blob/main/LICENSE">MIT license</a>.</p>
+    <pre><code>git clone https://github.com/oxedom/LibreScroll.git</code></pre>
+  </section>
+</main>
+<footer class="status sunken"><span>LibreScroll is independent of Instagram and Meta.</span><a href="branding/index.html">Design system</a><a href="#top">Back to top</a></footer>
+</html>

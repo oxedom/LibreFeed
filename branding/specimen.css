@@ -1,0 +1,27 @@
+body { width: min(1040px, 100%) }
+.marks { max-width: 100% }
+.icons, .buttons, .about { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 16px; margin: 12px 0 }
+.palette { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 }
+.palette span { flex: 1 0 85px }
+.palette span::before { content: ""; display: block; background: var(--sample); border: 1px solid var(--outline); height: 38px }
+.sample, .gallery { background: var(--face); border: 1px solid var(--edge); padding: 14px; margin: 16px 0 }
+.sample fieldset { max-width: 340px }
+.notice { margin: 8px 0 }
+.tabs { display: flex; flex-wrap: wrap; align-items: end; position: relative }
+.tabs input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.tabs label {
+  background: linear-gradient(var(--top),var(--base));
+  padding: 6px 14px; cursor: pointer;
+  border: 1px solid var(--edge); border-radius: 3px 3px 0 0; margin-bottom: -1px;
+}
+.tabs input:checked + label { background: var(--face); border-bottom-color: var(--face); z-index: 1; padding-top: 9px; font-weight: bold }
+.tabs input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -4px }
+.gallery { display: none; flex: 1 0 100%; min-width: 0; margin: 0; gap: 20px; justify-content: center; align-items: start }
+#desktop:checked ~ .desktop, #android:checked ~ .android { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr)) }
+#android:checked ~ .android { grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)) }
+figcaption { color: var(--ink); font-weight: bold; margin: 0 0 10px }
+picture img { margin-bottom: 10px }
+@media (pointer: coarse) {
+  .tabs label, figure a { display: inline-flex; min-height: 44px; align-items: center }
+}
+.desktop figure:last-child { grid-column: 1 / -1; border-top: 1px solid var(--edge); padding-top: 8px }

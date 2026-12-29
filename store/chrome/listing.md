@@ -4,7 +4,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 
 ## Package
 
-`web-ext-artifacts/librescroll-0.4.1.zip` (create it with `pnpm build`). The name and short summary come from the manifest.
+`web-ext-artifacts/librescroll-0.5.1-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
 
 ## Store listing
 
@@ -13,7 +13,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 ```
 See only the people you follow on Instagram.
 
-LibreScroll removes everything you didn't ask for from instagram.com, before it appears on the page:
+On instagram.com, LibreScroll hides these items by default.
 
 • Suggested posts from accounts you don't follow
 • Collabs with strangers: "friend and someone you don't follow"
@@ -22,9 +22,11 @@ LibreScroll removes everything you didn't ask for from instagram.com, before it 
 • The Reels tab
 • The Explore grid (search keeps working)
 
-Your friends' posts, Reels and stories stay. So do your messages, search and profile pages.
+You can still search, read messages, view profiles and play a Reel sent by a friend.
 
-Each item has its own switch, so you decide what goes. You can also open Instagram on the Following feed, newest first.
+Each filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.
+
+Open the popup for hidden post and ad counts. Expand Hidden items by day for totals across all filters and a 30-day chart. Counts stay on your device. An item can count twice if Instagram sends it again.
 
 PRIVATE
 LibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
@@ -47,7 +49,7 @@ LibreScroll is an independent project. It is not affiliated with, endorsed by or
 | Screenshots | `store/images/screenshot-1.png` to `screenshot-4.png`, in order |
 | Small promo tile | `store/images/promo-small.png` |
 | Marquee promo tile | `store/images/promo-marquee.png` |
-| Homepage URL | https://github.com/oxedom/LibreScroll |
+| Homepage URL | https://oxedom.github.io/LibreScroll/ |
 | Support URL | https://github.com/oxedom/LibreScroll/issues |
 | Mature content | No |
 
@@ -62,7 +64,7 @@ Hide content from accounts the user does not follow, and ads, on instagram.com.
 **Justification: storage**
 
 ```
-Saves the user's on/off choice for each filter, and running totals of how many posts and ads were hidden, which are shown in the popup.
+Saves the user's on/off choice for each filter, and counts of how many items were hidden (totals, and per day for the last 30 days), which are shown in the popup. The counts are only numbers and contain nothing about the items.
 ```
 
 **Justification: host permission (https://www.instagram.com/*)**
@@ -89,7 +91,7 @@ Free, public, all regions.
 ## Notes for the reviewer (if there is a field for them)
 
 ```
-Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Turn a switch off in the popup and press "Reload Instagram to apply" to see the hidden items return.
+Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Uncheck a filter in the popup and press "Reload Instagram to apply" to see the hidden items return.
 
 page.js runs in the page's main world and wraps JSON.parse, because the feed items have to be removed from Instagram's data before the page displays them. The code is not minified and loads nothing remotely.
 ```

@@ -18,7 +18,7 @@ This is used in the moment and is not saved. To find the feed data, LibreScroll 
 These stay in your browser's extension storage:
 
 - Your on/off choices. A copy is kept in Instagram's local storage on your device, so the filter can start before the page loads. Instagram's own code could read that copy.
-- Running totals of how many posts and ads were hidden. They contain no details about the posts.
+- Counts of what was hidden, by type (such as ads or suggested posts): all-time totals, and daily counts for the last 30 days. You can see them in the popup. They are only numbers, with no names, posts or links.
 
 Removing the extension deletes its storage. To remove the copy as well, clear the site data for instagram.com.
 

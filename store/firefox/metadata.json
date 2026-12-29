@@ -5,7 +5,7 @@
     "en-US": "See only people you follow on Instagram. Hides suggested posts, ads, collabs with strangers, suggested people, the Reels tab and the Explore grid. No tracking, no servers, open source."
   },
   "description": {
-    "en-US": "See only the people you follow on Instagram.\n\nLibreScroll removes everything you didn't ask for from instagram.com, before it appears on the page:\n\n* Suggested posts from accounts you don't follow\n* Collabs with strangers: \"friend and someone you don't follow\"\n* Ads in the feed and in stories\n* Suggested people in the sidebar and on profiles\n* The Reels tab\n* The Explore grid (search keeps working)\n\nYour friends' posts, Reels and stories stay. So do your messages, search and profile pages.\n\nEach item has its own switch, so you decide what goes. You can also open Instagram on the Following feed, newest first.\n\n**Desktop and Android**\nWorks in Firefox on your computer and in Firefox for Android. On a phone, use instagram.com in Firefox: extensions can't change the Instagram app.\n\n**Private**\nLibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.\n\n**Open source**\nRead the code or report a problem on [GitHub](https://github.com/oxedom/LibreScroll).\n\n**Good to know**\nWhen Instagram changes its site, something may slip through until LibreScroll is updated.\n\nLibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta."
+    "en-US": "See only the people you follow on Instagram.\n\nOn instagram.com, LibreScroll hides these items by default.\n\n* Suggested posts from accounts you don't follow\n* Collabs with strangers: \"friend and someone you don't follow\"\n* Ads in the feed and in stories\n* Suggested people in the sidebar and on profiles\n* The Reels tab\n* The Explore grid (search keeps working)\n\nYou can still search, read messages, view profiles and play a Reel sent by a friend.\n\nEach filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.\n\nOpen the popup for hidden post and ad counts. Expand Hidden items by day for totals across all filters and a 30-day chart. Counts stay on your device. An item can count twice if Instagram sends it again.\n\n**Desktop and Android**\nWorks in Firefox on your computer and in Firefox for Android. On a phone, use instagram.com in Firefox: extensions can't change the Instagram app.\n\n**Private**\nLibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.\n\n**Open source**\nRead the code or report a problem on [GitHub](https://github.com/oxedom/LibreScroll).\n\n**Good to know**\nWhen Instagram changes its site, something may slip through until LibreScroll is updated.\n\nLibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta."
   },
   "categories": [
     "social-communication",
@@ -18,7 +18,7 @@
     "privacy"
   ],
   "homepage": {
-    "en-US": "https://github.com/oxedom/LibreScroll"
+    "en-US": "https://oxedom.github.io/LibreScroll/"
   },
   "support_url": {
     "en-US": "https://github.com/oxedom/LibreScroll/issues"
@@ -30,6 +30,6 @@
     "release_notes": {
       "en-US": "First public release."
     },
-    "approval_notes": "Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Turn a switch off in the popup and press \"Reload Instagram to apply\" to see the hidden items return.\n\npage.js runs in the page's main world and wraps JSON.parse, because the feed items have to be removed from Instagram's data before the page displays them. The code is not minified, has no build step or dependencies, makes no network requests and loads nothing remotely."
+    "approval_notes": "Testing needs an Instagram account that follows a few people. Open www.instagram.com while logged in: the feed shows only posts from followed accounts. Uncheck a filter in the popup and press \"Reload Instagram to apply\" to see the hidden items return.\n\npage.js runs in the page's main world and wraps JSON.parse, because the feed items have to be removed from Instagram's data before the page displays them. The code is not minified, has no build step or dependencies, makes no network requests and loads nothing remotely."
   }
 }

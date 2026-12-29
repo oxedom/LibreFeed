@@ -1,19 +1,36 @@
-:root { color-scheme: light dark; --line: color-mix(in srgb, CanvasText 14%, transparent); --dim: color-mix(in srgb, CanvasText 62%, transparent); }
-body { width: 280px; margin: 0; padding: 14px 16px 16px; font: 14px/1.35 system-ui, sans-serif; }
-h1 { margin: 0; font-size: 16px; }
-h2 { margin: 14px 0 2px; font-size: 12px; font-weight: 600; color: var(--dim); }
-p { margin: 2px 0 8px; font-size: 12px; color: var(--dim); }
-label { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; }
-small { display: block; font-size: 12px; color: var(--dim); }
-input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #1a7f4b; }
-button { width: 100%; margin-top: 10px; padding: 9px; border: 0; border-radius: 6px; background: #1a7f4b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-
-/* Firefox for Android opens the popup as a full-width sheet. */
+body { width: 280px }
+.toolbar { padding: 7px 12px; gap: 8px }
+h1 { font-size: 18px; margin: 0 }
+#version { margin-left: auto; color: var(--muted); font-size: 12px }
+main { padding: 10px 11px 4px; font-variant-numeric: tabular-nums }
+#counter { font-size: 13px; text-align: center; margin: 0 0 9px; padding: 6px 2px }
+#counter b { white-space: nowrap }
+fieldset { padding: 3px 6px 6px; margin-bottom: 8px }
+legend { margin-left: 1px; font-size: 13px }
+#reload { width: 100%; margin: 4px 0; min-height: 34px }
+#message { margin: 4px 0 }
+#message:empty { display: none }
+summary {
+  padding: 5px 2px; color: var(--link); font-size: 13px;
+  text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+summary img { vertical-align: middle; margin: 0 6px 2px 0 }
+dl { margin: 6px 0; display: flex; justify-content: space-around }
+dl div { text-align: center }
+dt, figcaption { color: var(--muted); font-size: 12px }
+dd { margin: 0; font-weight: bold }
+figure { margin: 0 }
+#chart { display: flex; align-items: end; gap: 2px; height: 40px; padding: 3px }
+#chart i { flex: 1; height: 1px; background: var(--edge) }
+#chart i[style] { background: var(--chart) }
+#kinds { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 4px; font-size: 12px }
+#kinds dd { text-align: right }
 @media (pointer: coarse) {
-  body { width: auto; font-size: 16px; }
-  h1 { font-size: 20px; }
-  h2, p, small { font-size: 14px; }
-  label { padding: 12px 0; }
-  input { width: 24px; height: 24px; }
-  button { padding: 14px; }
+  body { width: auto; font-size: 16px }
+  .toolbar { padding: 10px 16px }
+  main { padding: 12px 14px }
+  #counter, legend, summary { font-size: 15px }
+  .check { padding: 7px; line-height: 21px }
+  summary { min-height: 44px; padding-block: 12px }
+  #reload { min-height: 44px }
 }

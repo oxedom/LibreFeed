@@ -2,22 +2,23 @@
 (async () => {
   const KEY = 'librescroll';
 
-  let pending = {};
+  let pending = [];
   let timer;
+  async function save() {
+    // After the extension reloads or updates, tabs that were already open keep this old copy, which can't save.
+    if (!chrome.runtime?.id) return;
+    const batches = pending;
+    pending = [];
+    // One tab at a time, or two tabs saving at once would lose each other's counts.
+    await navigator.locks.request('librescroll-stats', async () => {
+      const db = await chrome.storage.local.get(['stats', 'days']);
+      await chrome.storage.local.set(globalThis.__libreScrollStats.add(db, batches));
+    });
+  }
   document.addEventListener('librescroll:hidden', (e) => {
-    try {
-      for (const [kind, n] of Object.entries(JSON.parse(e.detail))) pending[kind] = (pending[kind] || 0) + Number(n);
-    } catch { return; }
+    try { pending.push(JSON.parse(e.detail)); } catch { return; }
     clearTimeout(timer);
-    timer = setTimeout(async () => {
-      // After the extension reloads or updates, tabs that were already open keep this old copy, which can't save.
-      if (!chrome.runtime?.id) return;
-      const batch = pending;
-      pending = {};
-      const { stats = {} } = await chrome.storage.local.get('stats');
-      for (const [kind, n] of Object.entries(batch)) stats[kind] = (stats[kind] || 0) + n;
-      await chrome.storage.local.set({ stats });
-    }, 500);
+    timer = setTimeout(save, 500);
   });
 
   const mirror = (settings = {}) => {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "LibreScroll",
-  "version": "0.4.1",
-  "description": "Only see people you follow on Instagram. Hides suggested posts, ads, suggested people, Explore and unconnected Reels.",
+  "version": "0.5.1",
+  "description": "See only people you follow on Instagram. Hide suggestions, ads, collabs with strangers, the Reels tab and the Explore grid.",
   "minimum_chrome_version": "111",
   "browser_specific_settings": {
     "gecko": {
@@ -20,6 +20,7 @@
   },
   "icons": {
     "16": "icons/16.png",
+    "22": "icons/22.png",
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
@@ -35,6 +36,7 @@
     "default_title": "LibreScroll",
     "default_icon": {
       "16": "icons/16.png",
+      "22": "icons/22.png",
       "32": "icons/32.png",
       "48": "icons/48.png"
     }
@@ -59,6 +61,7 @@
         "https://www.instagram.com/*"
       ],
       "js": [
+        "stats.js",
         "bridge.js"
       ],
       "run_at": "document_start"

@@ -12,7 +12,7 @@ const media = (name, following, extra = {}) => ({ code: name, user: user(name, f
 const feed = (...nodes) => ({ data: { [FEED]: { edges: nodes.map((node) => ({ node })), page_info: { has_next_page: true } } } });
 const run = (payload, off = {}, ctx) => {
   const hidden = {};
-  clean(payload, { ...DEFAULTS, ...off }, ctx, (k) => { hidden[k] = (hidden[k] || 0) + 1; });
+  clean(payload, { ...DEFAULTS, ...off }, ctx, (k, n = 1) => { hidden[k] = (hidden[k] || 0) + n; });
   return hidden;
 };
 const codes = (p) => p.data[FEED].edges.map(({ node }) => (node.media || node.explore_story?.media)?.code ?? Object.keys(node)[0]);
@@ -87,12 +87,36 @@ test('reels viewer keeps the opened reel and followed people, then stops', () =>
 });
 
 test('story ads, sidebar people and the explore grid are emptied', () => {
-  const p = { data: { xdt_injected_story_units: { ad_media_items: [{}, {}] }, ayml: { groups: [{}] }, xdt_api__v1__discover__chaining: { users: [{}] } } };
-  assert.deepEqual(run(p), { ads: 2 });
+  const p = { data: { xdt_injected_story_units: { ad_media_items: [{}, {}] }, ayml: { groups: [{ items: [{}, {}, {}] }] }, xdt_api__v1__discover__chaining: { users: [{}, {}] } } };
+  assert.deepEqual(run(p), { ads: 2, people: 5 });
   assert.deepEqual(p.data, { xdt_injected_story_units: { ad_media_items: [] }, ayml: { groups: [] }, xdt_api__v1__discover__chaining: { users: [] } });
-  const e = { sectional_items: [{}], more_available: true };
-  run(e);
+  const tile = () => ({ media: { user: {}, carousel_media: [{}] } });
+  const e = { sectional_items: [{ layout_content: { one_by_two_item: { clips: { items: [tile()] } }, fill_items: [tile(), tile()] } }, {}], more_available: true };
+  assert.deepEqual(run(e), { explore: 3 });
   assert.deepEqual([e.sectional_items, e.more_available], [[], false]);
+});
+
+test('a page of nothing but junk keeps one invisible item, so the feed goes on', () => {
+  const blanks = { __typename: 'XDTFeedItem', media: null, explore_story: null, ad: null };
+  const p = feed({ ...blanks, explore_story: { media: { id: '7_9', ...media('stranger', false) } } }, { ...blanks, ad: { ad_id: '1' } });
+  assert.deepEqual(run(p), { suggested: 1, ads: 1 });
+  assert.deepEqual(p.data[FEED].edges, [{ node: { ...blanks, stories_netego: { id: '7_9' } } }]);
+  assert.equal(p.data[FEED].page_info.has_next_page, true);
+
+  const empty = feed(); // what Instagram itself sends to an account that follows no one
+  run(empty);
+  assert.deepEqual(empty.data[FEED].edges, []);
+});
+
+test('the sidebar counts once per page, as the five accounts it would show', () => {
+  const ctx = {};
+  const box = (n) => ({ data: { ayml: { groups: [{ items: Array(n).fill({}) }] } } });
+  assert.deepEqual(run(box(0), {}, ctx), {});
+  assert.deepEqual(run(box(5), {}, ctx), { people: 5 });
+  const longer = box(30);
+  assert.deepEqual(run(longer, {}, ctx), {});
+  assert.deepEqual(longer.data.ayml.groups, []);
+  assert.deepEqual(run(box(30)), { people: 5 });
 });
 
 test('feed ends after five fully filtered pages in a row', () => {

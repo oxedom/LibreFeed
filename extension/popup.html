@@ -1,22 +1,46 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LibreScroll</title>
+<link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="popup.css">
-<h1>LibreScroll</h1>
-<p id="stats"></p>
-<form>
-  <label><span>Suggested posts<small>Anyone you don't follow</small></span><input type="checkbox" name="suggested"></label>
-  <label><span>Collabs with strangers<small>"Friend <b>and</b> someone you don't follow"</small></span><input type="checkbox" name="collabs"></label>
-  <label><span>Ads<small>Feed and stories</small></span><input type="checkbox" name="ads"></label>
-  <label><span>Suggested people<small>"Suggested for you" accounts</small></span><input type="checkbox" name="people"></label>
-  <label><span>Reels tab<small>Friends' Reels stay in your feed</small></span><input type="checkbox" name="reels"></label>
-  <label><span>Explore grid<small>Search keeps working</small></span><input type="checkbox" name="explore"></label>
-  <h2>Home</h2>
-  <label><span>Open the Following feed<small>Newest first, but without stories</small></span><input type="checkbox" name="following"></label>
-</form>
-<button id="reload" hidden>Reload Instagram to apply</button>
+<header class="toolbar">
+  <img src="icons/32.png" width="32" height="32" alt="">
+  <h1>LibreScroll</h1>
+  <code id="version"></code>
+</header>
+<main>
+  <p id="counter" class="sunken">Hidden so far: <b id="posts">0 posts</b>, <b id="ads">0 ads</b></p>
+  <form>
+    <fieldset>
+      <legend>Hide on Instagram</legend>
+      <label class="check"><input type="checkbox" name="suggested" checked>Suggested posts</label>
+      <label class="check"><input type="checkbox" name="collabs" checked><span>Collabs with strangers<small>Friend and someone you don't follow</small></span></label>
+      <label class="check"><input type="checkbox" name="ads" checked>Ads</label>
+      <label class="check"><input type="checkbox" name="people" checked>Suggested people</label>
+      <label class="check"><input type="checkbox" name="reels" checked>Reels tab</label>
+      <label class="check"><input type="checkbox" name="explore" checked><span>Explore grid<small>Search keeps working</small></span></label>
+    </fieldset>
+    <fieldset>
+      <legend>Home</legend>
+      <label class="check"><input type="checkbox" name="following"><span>Open the Following feed<small>Newest first, but without stories</small></span></label>
+    </fieldset>
+  </form>
+  <button class="primary" id="reload" hidden>Reload Instagram to apply</button>
+  <p id="message" role="status"></p>
+  <details>
+    <summary><img src="chart.svg" width="16" height="16" alt="">Hidden items by day</summary>
+    <dl>
+      <div><dt>Today</dt><dd id="today"></dd></div>
+      <div><dt>Last 7 days</dt><dd id="week"></dd></div>
+      <div><dt>All time</dt><dd id="total"></dd></div>
+    </dl>
+    <figure><div class="sunken" id="chart" role="img"></div><figcaption>All filters, last 30 days</figcaption></figure>
+    <dl id="kinds"></dl>
+  </details>
+</main>
 <script src="rules.js"></script>
+<script src="stats.js"></script>
 <script src="popup.js"></script>
 </html>

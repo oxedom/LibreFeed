@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+ <defs>
+  <linearGradient id="gold" x2=".15" y2="1"><stop stop-color="#ffe888"/><stop offset="1" stop-color="#df9226"/></linearGradient>
+  <linearGradient id="paper" x2=".15" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f4edd8"/></linearGradient>
+ </defs>
+ <g transform="rotate(-6 12 12)" stroke="#283647" stroke-width="1.3" stroke-linejoin="round">
+  <path fill="url(#gold)" d="M2 20V4h8l2 3h9v13Z"/>
+  <path fill="url(#paper)" d="M5 7h14v11H5z"/>
+  <path fill="url(#gold)" d="M2 20l2-10h19l-2.5 10z"/>
+  <path stroke="#fff3a6" d="M5 11.5h16"/>
+ </g>
+</svg>

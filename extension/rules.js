@@ -15,6 +15,7 @@ globalThis.__libreScrollRules = (() => {
   const STORY_ADS = 'xdt_injected_story_units';
   const SIMILAR = 'xdt_api__v1__discover__chaining'; // "Suggested for you" on profiles
   const MAX_EMPTY_PAGES = 5;
+  const SIDEBAR_SIZE = 5; // accounts the sidebar box shows
   const NEEDLE = new RegExp(`"(?:${FEED}|${REELS}|${STORY_ADS}|${SIMILAR}|ayml|sectional_items)"`);
 
   const mightMatch = (text) => text.length > 100 && NEEDLE.test(text);
@@ -56,19 +57,31 @@ globalThis.__libreScrollRules = (() => {
     return node.explore_story ? 'suggested' : null;
   }
 
+  // If a feed starts with nothing at all, Instagram shows its new-user screen: no stories, and it never loads more.
+  // So an emptied page keeps one item of a kind that Instagram counts but doesn't draw. It carries the ID of the item
+  // it replaces, because Instagram may send back the IDs it has shown.
+  function standIn(edge) {
+    const { media, explore_story: story, ad } = edge?.node || {};
+    const id = media?.id ?? story?.media?.id ?? ad?.items?.[0]?.id ?? ad?.ad_id ?? '0';
+    const blank = Object.entries(edge?.node || {}).map(([key, v]) => [key, v && typeof v === 'object' ? null : v]);
+    return { ...edge, node: { ...Object.fromEntries(blank), stories_netego: { id } } };
+  }
+
   function cleanFeed(conn, s, ctx, count) {
     if (!Array.isArray(conn?.edges)) return;
-    const before = conn.edges.length;
+    const [first] = conn.edges;
     conn.edges = conn.edges.filter((e) => {
       const kind = classify(e?.node, ctx);
       if (!kind || !s[kind]) return true;
-      count(kind);
+      count(kind, e.node.suggested_users?.suggestions?.length || 1);
       return false;
     });
     // Once friends' posts run out, Instagram pages through suggestions forever. End the feed instead.
     if (conn.edges.length) ctx.emptyPages = 0;
-    else if (before && (ctx.emptyPages = (ctx.emptyPages || 0) + 1) >= MAX_EMPTY_PAGES && conn.page_info) {
-      conn.page_info.has_next_page = false;
+    else if (first) {
+      ctx.emptyPages = (ctx.emptyPages || 0) + 1;
+      if (ctx.emptyPages >= MAX_EMPTY_PAGES && conn.page_info) conn.page_info.has_next_page = false;
+      conn.edges = [standIn(first)];
     }
   }
 
@@ -86,7 +99,21 @@ globalThis.__libreScrollRules = (() => {
     if (conn.page_info) conn.page_info.has_next_page = false;
   }
 
-  // Edits a parsed payload in place.
+  // Explore nests its tiles differently per layout, but every tile is a `media` object.
+  function countMedia(root) {
+    let n = 0;
+    const stack = [root];
+    while (stack.length) {
+      for (const [key, v] of Object.entries(stack.pop())) {
+        if (!v || typeof v !== 'object') continue;
+        if (key === 'media') n++;
+        else stack.push(v);
+      }
+    }
+    return n;
+  }
+
+  // Edits a parsed payload in place, and calls count(kind, howMany) for what it removes.
   function clean(root, s, ctx = {}, count = () => {}) {
     const stack = [root];
     while (stack.length) {
@@ -94,6 +121,7 @@ globalThis.__libreScrollRules = (() => {
       if (!o || typeof o !== 'object') continue;
       if (Array.isArray(o)) { for (const v of o) stack.push(v); continue; }
       if (s.explore && Array.isArray(o.sectional_items) && 'more_available' in o) {
+        count('explore', countMedia(o.sectional_items));
         o.sectional_items = [];
         o.more_available = false;
         o.auto_load_more_enabled = false;
@@ -105,13 +133,24 @@ globalThis.__libreScrollRules = (() => {
         else if (key === REELS) cleanReels(v, s, ctx, count);
         else if (key === STORY_ADS) {
           if (s.ads && v?.ad_media_items?.length) {
-            v.ad_media_items.forEach(() => count('ads'));
+            count('ads', v.ad_media_items.length);
             v.ad_media_items = [];
           }
         } else if (key === 'ayml') {
-          if (s.people && Array.isArray(v?.groups)) v.groups = [];
+          if (s.people && Array.isArray(v?.groups)) {
+            // Instagram sends the sidebar's accounts, then a longer list repeating them. Count what the box would have shown.
+            const people = v.groups.reduce((n, group) => n + (group?.items?.length || 0), 0);
+            if (people && !ctx.sidebarCounted) {
+              ctx.sidebarCounted = true;
+              count('people', Math.min(people, SIDEBAR_SIZE));
+            }
+            v.groups = [];
+          }
         } else if (key === SIMILAR) {
-          if (s.people && Array.isArray(v?.users)) v.users = [];
+          if (s.people && Array.isArray(v?.users)) {
+            count('people', v.users.length);
+            v.users = [];
+          }
         } else if (v && typeof v === 'object') stack.push(v);
       }
     }

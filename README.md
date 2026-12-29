@@ -1,10 +1,16 @@
-<p align="center"><img src="branding/logo.png" width="128" alt="LibreScroll logo"></p>
+![LibreScroll — Free, open source browser extension](branding/header.png)
 
 # LibreScroll
 
-A browser extension that makes instagram.com show only people you follow. Works in Chrome, Firefox and Firefox for Android. Inspired by [F.B. Purity](https://www.fbpurity.com/).
+See only people you follow on instagram.com. LibreScroll works in Chrome, Firefox and Firefox for Android. It runs in your browser, with no LibreScroll account, servers or tracking.
 
-| Toggle | Hides | Default |
+[Project page](https://oxedom.github.io/LibreScroll/) · [Install](#install) · [Privacy](PRIVACY.md) · [Design system](https://oxedom.github.io/LibreScroll/branding/) · [MIT license](LICENSE)
+
+![Illustrated example with invented accounts. LibreScroll removes a shoe ad and a suggested bicycle post, keeping the sailboat and cat posts from followed accounts. The settings show sample counts.](store/images/screenshot-1.png)
+
+## What gets hidden
+
+| Setting | Effect | Default |
 |---|---|---|
 | Suggested posts | Feed posts where neither the author nor a co-author is someone you follow | on |
 | Collabs with strangers | Joint posts ("friend **and** someone") unless you follow every account on them. Your own collabs stay | on |
@@ -16,18 +22,19 @@ A browser extension that makes instagram.com show only people you follow. Works 
 
 ## Install
 
+The public store listings aren’t available yet. For desktop testing, [download the unsigned source ZIP](https://oxedom.github.io/LibreScroll/downloads/librescroll-0.5.1-source.zip) and unzip it. If you cloned the repository instead, use the `extension/` folder. Both contain the same files. No build step is needed.
+
 ### Chrome
 
-1. Clone this repo, or download it as a ZIP and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and select the `extension/` folder.
-4. Reload Instagram.
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the folder containing `manifest.json`.
+3. Reload Instagram.
 
-After editing the code, click the reload icon on the extension's card, then reload Instagram.
+After editing the code, click the reload icon on the extension’s card, then reload Instagram.
 
 ### Firefox
 
-To try it until Firefox restarts, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `extension/manifest.json`.
+Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json`. Reload Instagram. Firefox removes the temporary add-on at restart.
 
 To keep it installed, Firefox needs a copy signed by Mozilla (see [Signing](#signing)). Drag the signed `.xpi` into a Firefox window.
 
@@ -46,20 +53,31 @@ Instagram parses its embedded page data and its API responses with `JSON.parse`.
 - `rules.js`: what to hide and where to redirect. Pure functions, covered by the tests.
 - `page.js`: the `JSON.parse` wrapper, redirects and link handling. Runs in the page's own world.
 - `hide.css`: the Reels tab, the sidebar box and the empty Explore spinner.
-- `bridge.js`: copies settings to the page and saves the counters.
-- `popup.*`: the toggles.
+- `bridge.js`: copies settings to the page and saves the counts.
+- `stats.js`: the counts. All-time totals, plus one row per day for 30 days, in the extension's local storage. Something Instagram sends again is counted again.
+- `popup.*`: the toggles and the counts.
 
 It makes no requests of its own, and nothing leaves the browser. If a rule throws, the page is shown unfiltered.
 
 ## When Instagram changes something
 
-If junk comes back, a field was probably renamed. The names are constants at the top of `rules.js`. Find the new one in the `/graphql/query` responses in DevTools, then update the rule and its test.
+If suggestions return, a field was probably renamed. The names are constants at the top of `rules.js`. Find the new one in the `/graphql/query` responses in DevTools, then update the rule and its test.
 
 ```sh
-pnpm test    # rules
+pnpm test    # filtering and counts
 pnpm lint    # Mozilla's add-on checks
 pnpm build   # unsigned zip in web-ext-artifacts/
 ```
+
+## Settings and counts
+
+Open the yellow colander in the browser toolbar. Change a checkbox and choose **Reload Instagram to apply**. **Hidden so far** counts suggested posts and hidden collabs together, with ads counted separately. Expand **Hidden items by day** for all filters, including suggested people, Reels and Explore posts. The chart covers the last 30 days.
+
+## Project files
+
+Open [index.html](index.html) locally for the project page or [branding/index.html](branding/index.html) for the design system. Both share [ui.css](extension/ui.css) with the extension and work offline. The [artwork](store/artwork.html) uses local illustrations and screenshots of the popup with invented counts. [Image sources and capture notes](branding/README.md) explain how to update them.
+
+Run `store/package.sh` with `jq`, `zip` and `sha256sum` installed to make the unsigned source, [Chrome](store/chrome/listing.md) and [Firefox](store/firefox/listing.md) ZIPs in `web-ext-artifacts/`. Each browser ZIP omits the other browser’s manifest settings. This command does not submit anything.
 
 ## Signing
 
@@ -76,5 +94,7 @@ pnpm run sign   # signed .xpi in web-ext-artifacts/
 [MIT](LICENSE)
 
 ---
+
+Inspired by [F.B. Purity](https://www.fbpurity.com/).
 
 LibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram, Meta or F.B. Purity.
