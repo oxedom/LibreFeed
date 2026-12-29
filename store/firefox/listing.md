@@ -1,5 +1,7 @@
 # Firefox Add-ons listing
 
+Version 0.5.3 was submitted on 29 December 2026 and is waiting for review. Once Mozilla approves it, the public page will be https://addons.mozilla.org/firefox/addon/librefeed/. Then remove the "in review" notes from the README and project page.
+
 One listing covers Firefox on desktop and Android. There are two ways to submit it. Submit each version number only once.
 
 ## From the terminal

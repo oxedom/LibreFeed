@@ -1,4 +1,4 @@
-![LibreFeed — Only people you follow on Instagram.](branding/header.png)
+![LibreFeed — A Feed of Choice](branding/header.png)
 
 LibreFeed hides ads, suggested posts and people, collabs with strangers, the Reels tab and the Explore grid on **instagram.com**. Search and messages still work.
 
@@ -8,7 +8,10 @@ No servers, tracking or extra account. Settings and counts stay in your browser.
 
 ## Install
 
-- **Chrome** — [Chrome Web Store](https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip) (in review, so the page is empty until Google approves it)
+- **Chrome** — [Chrome Web Store](https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip)
+- **Firefox and Firefox for Android** — [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/librefeed/)
+
+Both stores are still reviewing LibreFeed. The links open once it is approved. Until then, install from the ZIP.
 
 ### Install from the ZIP
 
@@ -21,7 +24,7 @@ Reload Instagram. Open the yellow colander to change filters or check counts.
 
 ### Firefox for Android
 
-Requires a Mozilla-signed `.xpi`. In **Settings → About Firefox**, tap the logo five times, then choose **Settings → Install Extension from File**. Use Instagram in Firefox.
+Until the store page opens, this requires a Mozilla-signed `.xpi`. In **Settings → About Firefox**, tap the logo five times, then choose **Settings → Install Extension from File**. Use Instagram in Firefox.
 
 [How it works and development](DEVELOPING.md) · [Design system](https://oxedom.github.io/LibreFeed/branding/) · [Screenshots](store/images)
 

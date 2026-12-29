@@ -2,7 +2,7 @@
 
 Paste these into the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 
-Version 0.5.2 was submitted on 29 December 2026 and is waiting for review. Once Google approves it, the public page will be https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip. Until then that link is empty, so do not add it to the README or project page yet.
+Version 0.5.3 was submitted on 29 December 2026. Once Google approves it, the public page will be https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip. Then remove the "in review" notes from the README and project page.
 
 ## Package
 
