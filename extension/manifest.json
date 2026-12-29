@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "LibreScroll",
-  "version": "0.5.2",
+  "name": "LibreFeed",
+  "version": "0.5.3",
   "description": "See only people you follow on Instagram. Hide suggestions, ads, collabs with strangers, the Reels tab and the Explore grid.",
   "minimum_chrome_version": "111",
   "browser_specific_settings": {
     "gecko": {
-      "id": "@librescroll",
+      "id": "@librefeed",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
@@ -33,7 +33,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "LibreScroll",
+    "default_title": "LibreFeed",
     "default_icon": {
       "16": "icons/16.png",
       "22": "icons/22.png",

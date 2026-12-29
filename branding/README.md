@@ -1,4 +1,4 @@
-# LibreScroll artwork
+# LibreFeed artwork
 
 Open [the design system](index.html) for the popup states, colours, type and controls. All assets are local. The catalog and the project page need no build step.
 
@@ -19,7 +19,7 @@ Open the store artwork in a desktop browser with a light theme at 100% zoom and 
 
 ### Marks
 
-Use case: logo-brand. One original icon concept sheet for LibreScroll. Three application icon proposals, side by side in a single level row on a transparent 3:1 wide canvas. Three equal width cells and lots of separation. No text, no letters, no frame. The style is a particularly beautiful little desktop software icon from 2007: clean vector shapes, crisp charcoal-blue ink silhouette, thin inner white highlight rim, subtle glossy enamel gradients with strongly legible silhouettes. Friendly, tangible and slightly tilted. Only three objects total. Left third: a charming warm golden yellow enamel kitchen colander, seen from a little above, with two short loop handles, a silver rolled lip, a few big dark round holes across the front, and a small foot. Center third: a horizontal rectangular brass letter slot with a white letter poking through. Right third: a single cornflower blue funnel tilted diagonally, silver rim and a short spout. No badges, no background, no shadows on the ground, no other elements. Keep each object centered in its own third and scaled to the same visual weight. The icons should be very bold and clear when tiny.
+Use case: logo-brand. One original icon concept sheet for LibreFeed. Three application icon proposals, side by side in a single level row on a transparent 3:1 wide canvas. Three equal width cells and lots of separation. No text, no letters, no frame. The style is a particularly beautiful little desktop software icon from 2007: clean vector shapes, crisp charcoal-blue ink silhouette, thin inner white highlight rim, subtle glossy enamel gradients with strongly legible silhouettes. Friendly, tangible and slightly tilted. Only three objects total. Left third: a charming warm golden yellow enamel kitchen colander, seen from a little above, with two short loop handles, a silver rolled lip, a few big dark round holes across the front, and a small foot. Center third: a horizontal rectangular brass letter slot with a white letter poking through. Right third: a single cornflower blue funnel tilted diagonally, silver rim and a short spout. No badges, no background, no shadows on the ground, no other elements. Keep each object centered in its own third and scaled to the same visual weight. The icons should be very bold and clear when tiny.
 
 ### Illustrations
 

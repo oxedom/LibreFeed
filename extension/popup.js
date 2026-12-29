@@ -1,4 +1,4 @@
-const { DEFAULTS } = globalThis.__libreScrollRules;
+const { DEFAULTS } = globalThis.__libreFeedRules;
 const form = document.querySelector('form');
 const reload = document.querySelector('#reload');
 const message = document.querySelector('#message');
@@ -9,9 +9,9 @@ document.querySelector('#version').textContent = 'v' + chrome.runtime.getManifes
 chrome.storage.local.get(['settings', 'stats', 'days']).then(({ settings, ...db }) => {
   initial = { ...DEFAULTS, ...settings };
   for (const key of keys) form.elements[key].checked = initial[key];
-  showStats(globalThis.__libreScrollStats.summary(db));
+  showStats(globalThis.__libreFeedStats.summary(db));
 }).catch(() => {
-  message.textContent = 'Could not read your settings. Reopen LibreScroll to try again.';
+  message.textContent = 'Could not read your settings. Reopen LibreFeed to try again.';
   for (const box of form.querySelectorAll('input')) box.disabled = true;
 });
 
@@ -52,7 +52,7 @@ form.addEventListener('change', async () => {
     reload.hidden = keys.every(key => initial[key] === settings[key]);
     reload.disabled = false;
   } catch {
-    message.textContent = 'Could not save your settings. Reopen LibreScroll to try again.';
+    message.textContent = 'Could not save your settings. Reopen LibreFeed to try again.';
   }
 });
 

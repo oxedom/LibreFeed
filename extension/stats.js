@@ -1,6 +1,6 @@
 // The database of hidden items, kept in the extension's own storage on this device.
 // `stats` holds all-time totals and `days` one row per day. Only numbers, never what was hidden.
-globalThis.__libreScrollStats = (() => {
+globalThis.__libreFeedStats = (() => {
   const KINDS = ['suggested', 'collabs', 'ads', 'people', 'reels', 'explore'];
   const DAYS = 30;
 

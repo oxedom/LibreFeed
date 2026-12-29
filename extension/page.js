@@ -1,13 +1,13 @@
 // Runs in Instagram's own JS world before any of its code, so junk is removed before it is ever rendered.
 (() => {
-  const rules = globalThis.__libreScrollRules;
-  delete globalThis.__libreScrollRules;
+  const rules = globalThis.__libreFeedRules;
+  delete globalThis.__libreFeedRules;
 
   const nativeParse = JSON.parse;
   const settings = { ...rules.DEFAULTS };
   try {
     // bridge.js mirrors the extension's settings here, because this world needs them synchronously.
-    Object.assign(settings, nativeParse(localStorage.getItem('librescroll') || '{}'));
+    Object.assign(settings, nativeParse(localStorage.getItem('librefeed') || '{}'));
   } catch { /* unreadable: keep the defaults */ }
 
   const viewerId = () => document.cookie.match(/(?:^|;\s*)ds_user_id=(\d+)/)?.[1];
@@ -26,21 +26,21 @@
           ctx.openCode = location.pathname.match(/^\/reels?\/([^/]+)/)?.[1];
           rules.clean(out, settings, ctx, (kind, n = 1) => { if (n) hidden[kind] = (hidden[kind] || 0) + n; });
           if (Object.keys(hidden).length) {
-            document.dispatchEvent(new CustomEvent('librescroll:hidden', { detail: JSON.stringify(hidden) }));
+            document.dispatchEvent(new CustomEvent('librefeed:hidden', { detail: JSON.stringify(hidden) }));
           }
         }
       } catch (e) {
-        console.warn('[librescroll] filter failed, showing the page unfiltered', e);
+        console.warn('[librefeed] filter failed, showing the page unfiltered', e);
       }
       return out;
     },
   });
 
   // --- Leftover page furniture (hide.css) ---------------------------------------------------------
-  const markPath = () => document.documentElement?.setAttribute('data-librescroll-path', location.pathname);
+  const markPath = () => document.documentElement?.setAttribute('data-librefeed-path', location.pathname);
   const mark = () => {
     for (const [key, on] of Object.entries(settings)) {
-      if (on) document.documentElement.setAttribute(`data-librescroll-${key}`, '');
+      if (on) document.documentElement.setAttribute(`data-librefeed-${key}`, '');
     }
     markPath();
   };

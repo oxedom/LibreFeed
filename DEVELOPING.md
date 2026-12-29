@@ -1,4 +1,4 @@
-# How LibreScroll works
+# How LibreFeed works
 
 Instagram parses its embedded page data and its API responses with `JSON.parse`. `page.js` wraps that function before any Instagram code runs and removes unwanted items, so they are never rendered. The decision uses Instagram's own fields (`ad`, `explore_story`, `friendship_status.following`), not label text or CSS class names, so it works in any language.
 

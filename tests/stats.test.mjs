@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 (0, eval)(readFileSync(new URL('../extension/stats.js', import.meta.url), 'utf8'));
-const { add, summary } = globalThis.__libreScrollStats;
+const { add, summary } = globalThis.__libreFeedStats;
 
 const at = (day, hour = 12) => new Date(2026, 11, day, hour); // December 2026, local time
 

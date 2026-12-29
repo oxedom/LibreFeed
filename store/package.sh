@@ -15,7 +15,7 @@ for target in source chrome firefox; do
     chrome) jq 'del(.browser_specific_settings)' extension/manifest.json > "$work/manifest.json" ;;
     firefox) jq 'del(.minimum_chrome_version)' extension/manifest.json > "$work/manifest.json" ;;
   esac
-  name="librescroll-$version-$target.zip"
+  name="librefeed-$version-$target.zip"
   (
     cd "$work"
     touch -t 200001010000 *.css *.html *.js *.json *.svg icons/*.png

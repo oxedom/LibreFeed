@@ -2,9 +2,11 @@
 
 Paste these into the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 
+Version 0.5.2 was submitted on 29 December 2026 and is waiting for review. Once Google approves it, the public page will be https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip. Until then that link is empty, so do not add it to the README or project page yet.
+
 ## Package
 
-`web-ext-artifacts/librescroll-0.5.2-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
+`web-ext-artifacts/librefeed-0.5.3-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
 
 ## Store listing
 
@@ -13,7 +15,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 ```
 See only the people you follow on Instagram.
 
-On instagram.com, LibreScroll hides these items by default.
+On instagram.com, LibreFeed hides these items by default.
 
 • Suggested posts from accounts you don't follow
 • Collabs with strangers: "friend and someone you don't follow"
@@ -29,16 +31,16 @@ Each filter has a checkbox. You can also open Home on the Following feed. It sho
 Select the counter for a 30-day chart. Counts stay on your device.
 
 PRIVATE
-LibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
+LibreFeed has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
 
 OPEN SOURCE
-Read the code or report a problem: https://github.com/oxedom/LibreScroll
+Read the code or report a problem: https://github.com/oxedom/LibreFeed
 
 GOOD TO KNOW
 • It works on the Instagram website, not in the mobile app.
-• When Instagram changes its site, something may slip through until LibreScroll is updated.
+• When Instagram changes its site, something may slip through until LibreFeed is updated.
 
-LibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
+LibreFeed is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
 ```
 
 | Field | Value |
@@ -49,8 +51,8 @@ LibreScroll is an independent project. It is not affiliated with, endorsed by or
 | Screenshots | `store/images/screenshot-1.png` to `screenshot-4.png`, in order |
 | Small promo tile | `store/images/promo-small.png` |
 | Marquee promo tile | `store/images/promo-marquee.png` |
-| Homepage URL | https://oxedom.github.io/LibreScroll/ |
-| Support URL | https://github.com/oxedom/LibreScroll/issues |
+| Homepage URL | https://oxedom.github.io/LibreFeed/ |
+| Support URL | https://github.com/oxedom/LibreFeed/issues |
 | Mature content | No |
 
 ## Privacy
@@ -82,7 +84,7 @@ The extension only works on instagram.com. It needs to run there to remove sugge
 
 Then tick all three certifications. They are accurate: nothing is sold, used for unrelated purposes, or used for credit decisions.
 
-**Privacy policy URL:** https://github.com/oxedom/LibreScroll/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/oxedom/LibreFeed/blob/main/PRIVACY.md
 
 ## Distribution
 

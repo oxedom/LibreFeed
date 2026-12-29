@@ -1,6 +1,6 @@
 // Extension world: copies settings to where page.js can read them synchronously, and stores the counters.
 (async () => {
-  const KEY = 'librescroll';
+  const KEY = 'librefeed';
 
   let pending = [];
   let timer;
@@ -10,12 +10,12 @@
     const batches = pending;
     pending = [];
     // One tab at a time, or two tabs saving at once would lose each other's counts.
-    await navigator.locks.request('librescroll-stats', async () => {
+    await navigator.locks.request('librefeed-stats', async () => {
       const db = await chrome.storage.local.get(['stats', 'days']);
-      await chrome.storage.local.set(globalThis.__libreScrollStats.add(db, batches));
+      await chrome.storage.local.set(globalThis.__libreFeedStats.add(db, batches));
     });
   }
-  document.addEventListener('librescroll:hidden', (e) => {
+  document.addEventListener('librefeed:hidden', (e) => {
     try { pending.push(JSON.parse(e.detail)); } catch { return; }
     clearTimeout(timer);
     timer = setTimeout(save, 500);

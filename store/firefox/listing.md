@@ -14,20 +14,20 @@ Then add the screenshots on the add-on's page at [addons.mozilla.org](https://ad
 
 ## On the website
 
-[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.5.2-firefox.zip` (create it with `store/package.sh`).
+[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librefeed-0.5.3-firefox.zip` (create it with `store/package.sh`).
 
 | Field | Value |
 |---|---|
 | Compatible with | Firefox and Firefox for Android |
 | Source code needed? | No. The code is not minified or generated |
-| Name | LibreScroll |
-| Add-on URL | `librescroll` |
+| Name | LibreFeed |
+| Add-on URL | `librefeed` |
 | Categories | Social & Communication, Privacy & Security |
 | Tags | social media, content blocker, ad blocker, privacy |
 | Experimental | No |
 | Requires payment | No |
-| Support website | https://github.com/oxedom/LibreScroll/issues |
-| Homepage | https://oxedom.github.io/LibreScroll/ |
+| Support website | https://github.com/oxedom/LibreFeed/issues |
+| Homepage | https://oxedom.github.io/LibreFeed/ |
 | License | MIT |
 | Privacy policy | Not required, because nothing is transmitted. You can still paste the text of `PRIVACY.md` |
 | Screenshots | `store/images/screenshot-1.png` to `screenshot-4.png`, in order |
@@ -43,7 +43,7 @@ See only people you follow on Instagram. Hides suggested posts, ads, collabs wit
 ```
 See only the people you follow on Instagram.
 
-On instagram.com, LibreScroll hides these items by default.
+On instagram.com, LibreFeed hides these items by default.
 
 * Suggested posts from accounts you don't follow
 * Collabs with strangers: "friend and someone you don't follow"
@@ -62,15 +62,15 @@ Select the counter for a 30-day chart. Counts stay on your device.
 Works in Firefox on your computer and in Firefox for Android. On a phone, use instagram.com in Firefox: extensions can't change the Instagram app.
 
 **Private**
-LibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
+LibreFeed has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
 
 **Open source**
-Read the code or report a problem on [GitHub](https://github.com/oxedom/LibreScroll).
+Read the code or report a problem on [GitHub](https://github.com/oxedom/LibreFeed).
 
 **Good to know**
-When Instagram changes its site, something may slip through until LibreScroll is updated.
+When Instagram changes its site, something may slip through until LibreFeed is updated.
 
-LibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
+LibreFeed is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
 ```
 
 **Notes for reviewers**
@@ -81,4 +81,4 @@ Testing needs an Instagram account that follows a few people. Open www.instagram
 page.js runs in the page's main world and wraps JSON.parse, because the feed items have to be removed from Instagram's data before the page displays them. The code is not minified, has no build step or dependencies, makes no network requests and loads nothing remotely.
 ```
 
-The manifest already declares that no data is collected (`data_collection_permissions: none`). Mozilla means data sent outside the browser, and LibreScroll sends none. Google's form asks about local use too, which is why the two answers differ.
+The manifest already declares that no data is collected (`data_collection_permissions: none`). Mozilla means data sent outside the browser, and LibreFeed sends none. Google's form asks about local use too, which is why the two answers differ.
