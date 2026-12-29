@@ -1,0 +1,21 @@
+const { DEFAULTS } = globalThis.__instaPurgeRules;
+const form = document.querySelector('form');
+const reload = document.querySelector('#reload');
+
+chrome.storage.local.get(['settings', 'stats']).then(({ settings, stats = {} }) => {
+  for (const [key, on] of Object.entries({ ...DEFAULTS, ...settings })) form.elements[key].checked = on;
+  const posts = (stats.suggested || 0) + (stats.reels || 0);
+  document.querySelector('#stats').textContent = `Hidden so far: ${posts} suggested, ${stats.ads || 0} ads`;
+});
+
+form.addEventListener('change', async () => {
+  const settings = Object.fromEntries(Object.keys(DEFAULTS).map((key) => [key, form.elements[key].checked]));
+  await chrome.storage.local.set({ settings });
+  reload.hidden = false;
+});
+
+reload.addEventListener('click', async () => {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab) await chrome.tabs.reload(tab.id);
+  window.close();
+});

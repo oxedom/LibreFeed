@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>InstaPurge</title>
+<link rel="stylesheet" href="popup.css">
+<h1>InstaPurge</h1>
+<p id="stats"></p>
+<form>
+  <label><span>Suggested posts<small>Anyone you don't follow</small></span><input type="checkbox" name="suggested"></label>
+  <label><span>Ads<small>Feed and stories</small></span><input type="checkbox" name="ads"></label>
+  <label><span>Suggested people<small>"Suggested for you" accounts</small></span><input type="checkbox" name="people"></label>
+  <label><span>Reels tab<small>Friends' Reels stay in your feed</small></span><input type="checkbox" name="reels"></label>
+  <label><span>Explore grid<small>Search keeps working</small></span><input type="checkbox" name="explore"></label>
+  <h2>Home</h2>
+  <label><span>Open the Following feed<small>Newest first, but without stories</small></span><input type="checkbox" name="following"></label>
+</form>
+<button id="reload" hidden>Reload Instagram to apply</button>
+<script src="rules.js"></script>
+<script src="popup.js"></script>
+</html>

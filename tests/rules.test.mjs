@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+(0, eval)(readFileSync(new URL('../extension/rules.js', import.meta.url), 'utf8'));
+const { DEFAULTS, clean, mightMatch, reroute } = globalThis.__instaPurgeRules;
+
+const FEED = 'xdt_api__v1__feed__timeline__connection';
+const REELS = 'xdt_api__v1__clips__home__connection_v2';
+const user = (name, following) => ({ pk: name, username: name, friendship_status: { following } });
+const media = (name, following, extra = {}) => ({ code: name, user: user(name, following), coauthor_producers: [], ...extra });
+const feed = (...nodes) => ({ data: { [FEED]: { edges: nodes.map((node) => ({ node })), page_info: { has_next_page: true } } } });
+const run = (payload, off = {}, ctx) => {
+  const hidden = {};
+  clean(payload, { ...DEFAULTS, ...off }, ctx, (k) => { hidden[k] = (hidden[k] || 0) + 1; });
+  return hidden;
+};
+const codes = (p) => p.data[FEED].edges.map(({ node }) => (node.media || node.explore_story?.media)?.code ?? Object.keys(node)[0]);
+
+const mixed = () => feed(
+  { media: media('friend', true) },
+  { ad: { ad_id: '1' } },
+  { explore_story: { media: media('stranger', false) } },
+  { suggested_users: { suggestions: [] } },
+  { media: media('unfollowed', false) },
+  { end_of_feed_demarcator: { id: 'x' } },
+);
+
+test('feed keeps only people you follow', () => {
+  const p = mixed();
+  assert.deepEqual(run(p), { ads: 1, suggested: 2, people: 1 });
+  assert.deepEqual(codes(p), ['friend', 'end_of_feed_demarcator']);
+  assert.equal(p.data[FEED].page_info.has_next_page, true);
+});
+
+test('each toggle only affects its own kind', () => {
+  let p = mixed(); run(p, { ads: false });
+  assert.deepEqual(codes(p), ['friend', 'ad', 'end_of_feed_demarcator']);
+  p = mixed(); run(p, { suggested: false });
+  assert.deepEqual(codes(p), ['friend', 'stranger', 'unfollowed', 'end_of_feed_demarcator']);
+  p = mixed(); run(p, { people: false });
+  assert.deepEqual(codes(p), ['friend', 'suggested_users', 'end_of_feed_demarcator']);
+});
+
+test('collab posts stay when any co-author is followed', () => {
+  const p = feed(
+    { media: media('collab', false, { coauthor_producers: [user('x', false), user('friend', true)] }) },
+    { media: media('strangers', false, { coauthor_producers: [user('x', false)] }) },
+  );
+  run(p);
+  assert.deepEqual(codes(p), ['collab']);
+});
+
+test('your own posts stay, and missing follow data fails open', () => {
+  const p = feed({ media: media('42', false) }, { media: { code: 'unknown', user: { pk: '7' } } });
+  run(p, {}, { viewerId: '42' });
+  assert.deepEqual(codes(p), ['42', 'unknown']);
+});
+
+test('embedded page payloads are cleaned at any depth', () => {
+  const p = mixed();
+  run({ require: [['ScheduledServerJS', 'handle', null, [{ __bbox: { result: p } }]]] });
+  assert.deepEqual(codes(p), ['friend', 'end_of_feed_demarcator']);
+});
+
+test('reels viewer keeps the opened reel and followed people, then stops', () => {
+  const p = { data: { [REELS]: { edges: ['opened', 'stranger'].map((n) => ({ node: { media: media(n, false) } })).concat({ node: { media: media('friend', true) } }), page_info: { has_next_page: true } } } };
+  assert.deepEqual(run(p, {}, { openCode: 'opened' }), { reels: 1 });
+  assert.deepEqual(p.data[REELS].edges.map((e) => e.node.media.code), ['opened', 'friend']);
+  assert.equal(p.data[REELS].page_info.has_next_page, false);
+});
+
+test('story ads, sidebar people and the explore grid are emptied', () => {
+  const p = { data: { xdt_injected_story_units: { ad_media_items: [{}, {}] }, ayml: { groups: [{}] }, xdt_api__v1__discover__chaining: { users: [{}] } } };
+  assert.deepEqual(run(p), { ads: 2 });
+  assert.deepEqual(p.data, { xdt_injected_story_units: { ad_media_items: [] }, ayml: { groups: [] }, xdt_api__v1__discover__chaining: { users: [] } });
+  const e = { sectional_items: [{}], more_available: true };
+  run(e);
+  assert.deepEqual([e.sectional_items, e.more_available], [[], false]);
+});
+
+test('feed ends after five fully filtered pages in a row', () => {
+  const ctx = {};
+  const page = (following) => { const p = feed({ media: media('a', following) }); run(p, {}, ctx); return p.data[FEED].page_info.has_next_page; };
+  assert.deepEqual([false, false, false, false].map(page), [true, true, true, true]);
+  assert.equal(page(true), true); // a friend's post resets the count
+  assert.deepEqual([false, false, false, false, false].map(page), [true, true, true, true, false]);
+});
+
+test('unrelated JSON is not walked', () => {
+  assert.equal(mightMatch(JSON.stringify({ messages: 'x'.repeat(500) })), false);
+  assert.equal(mightMatch(JSON.stringify({ pad: 'x'.repeat(200), ...mixed() })), true);
+});
+
+test('routes', () => {
+  const at = (path, off) => reroute(`https://www.instagram.com${path}`, { ...DEFAULTS, ...off });
+  const on = { following: true };
+  assert.equal(at('/'), null);
+  assert.equal(at('/', on), '/?variant=following');
+  assert.equal(at('/?variant=following', on), null);
+  assert.equal(at('/?variant=favorites', on), null);
+  assert.equal(at('/reels/'), '/');
+  assert.equal(at('/reels/', on), '/?variant=following');
+  assert.equal(at('/reels/', { reels: false }), null);
+  assert.equal(at('/explore/people/'), '/');
+  for (const ok of ['/reels/ABC/', '/reel/ABC/', '/reels/audio/1/', '/explore/', '/explore/tags/cats/', '/direct/inbox/', '/someone/']) assert.equal(at(ok), null, ok);
+});
