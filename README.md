@@ -42,6 +42,10 @@ If junk comes back, a field was probably renamed. The names are constants at the
 pnpm test
 ```
 
+## License
+
+[MIT](LICENSE)
+
 ---
 
 InstaPurge is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram, Meta or F.B. Purity.
