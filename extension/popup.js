@@ -1,4 +1,4 @@
-const { DEFAULTS } = globalThis.__instaBlockRules;
+const { DEFAULTS } = globalThis.__libreScrollRules;
 const form = document.querySelector('form');
 const reload = document.querySelector('#reload');
 

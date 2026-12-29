@@ -1,9 +1,9 @@
 /* Selected by link target, never by Instagram's generated class names or by translated text. */
-html[data-instablock-reels] a[href="/reels/"],
-html[data-instablock-reels] div:has(> span > div > a[href="/reels/"]) { display: none !important; } /* the slot it leaves in the nav bar */
+html[data-librescroll-reels] a[href="/reels/"],
+html[data-librescroll-reels] div:has(> span > div > a[href="/reels/"]) { display: none !important; } /* the slot it leaves in the nav bar */
 
 /* Sidebar "Suggested for you": the box whose header row holds the "See all" link. */
-html[data-instablock-people] div:has(> div > a[href^="/explore/people/"]) { display: none !important; }
+html[data-librescroll-people] div:has(> div > a[href^="/explore/people/"]) { display: none !important; }
 
 /* Explore with an empty grid would otherwise show its loading spinner forever. */
-html[data-instablock-explore][data-instablock-path="/explore/"] main [role="progressbar"] { visibility: hidden !important; }
+html[data-librescroll-explore][data-librescroll-path="/explore/"] main [role="progressbar"] { visibility: hidden !important; }

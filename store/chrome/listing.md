@@ -4,7 +4,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 
 ## Package
 
-`web-ext-artifacts/instablock-0.3.1.zip` (create it with `pnpm build`). The name and short summary come from the manifest.
+`web-ext-artifacts/librescroll-0.4.0.zip` (create it with `pnpm build`). The name and short summary come from the manifest.
 
 ## Store listing
 
@@ -13,7 +13,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 ```
 See only the people you follow on Instagram.
 
-InstaBlock removes everything you didn't ask for from instagram.com, before it appears on the page:
+LibreScroll removes everything you didn't ask for from instagram.com, before it appears on the page:
 
 • Suggested posts from accounts you don't follow
 • Collabs with strangers: "friend and someone you don't follow"
@@ -27,16 +27,16 @@ Your friends' posts, Reels and stories stay. So do your messages, search and pro
 Each item has its own switch, so you decide what goes. You can also open Instagram on the Following feed, newest first.
 
 PRIVATE
-InstaBlock has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
+LibreScroll has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
 
 OPEN SOURCE
-Read the code or report a problem: https://github.com/oxedom/InstaBlock
+Read the code or report a problem: https://github.com/oxedom/LibreScroll
 
 GOOD TO KNOW
 • It works on the Instagram website, not in the mobile app.
-• When Instagram changes its site, something may slip through until InstaBlock is updated.
+• When Instagram changes its site, something may slip through until LibreScroll is updated.
 
-InstaBlock is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
+LibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram or Meta.
 ```
 
 | Field | Value |
@@ -44,11 +44,11 @@ InstaBlock is an independent project. It is not affiliated with, endorsed by or 
 | Category | Social Networking (or the closest one offered) |
 | Language | English |
 | Store icon | `extension/icons/128.png` |
-| Screenshots | `store/chrome/screenshot-1.png` to `screenshot-4.png`, in order |
-| Small promo tile | `store/chrome/promo-small.png` |
-| Marquee promo tile | `store/chrome/promo-marquee.png` |
-| Homepage URL | https://github.com/oxedom/InstaBlock |
-| Support URL | https://github.com/oxedom/InstaBlock/issues |
+| Screenshots | `store/images/screenshot-1.png` to `screenshot-4.png`, in order |
+| Small promo tile | `store/images/promo-small.png` |
+| Marquee promo tile | `store/images/promo-marquee.png` |
+| Homepage URL | https://github.com/oxedom/LibreScroll |
+| Support URL | https://github.com/oxedom/LibreScroll/issues |
 | Mature content | No |
 
 ## Privacy
@@ -80,7 +80,7 @@ The extension only works on instagram.com. It needs to run there to remove sugge
 
 Then tick all three certifications. They are accurate: nothing is sold, used for unrelated purposes, or used for credit decisions.
 
-**Privacy policy URL:** https://github.com/oxedom/InstaBlock/blob/main/PRIVACY.md
+**Privacy policy URL:** https://github.com/oxedom/LibreScroll/blob/main/PRIVACY.md
 
 ## Distribution
 

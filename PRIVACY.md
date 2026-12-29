@@ -1,17 +1,17 @@
-# InstaBlock privacy policy
+# LibreScroll privacy policy
 
 Last updated: 29 December 2026
 
-**InstaBlock does not send your data anywhere.** It has no servers, accounts, analytics or ads, and it makes no network requests of its own.
+**LibreScroll does not send your data anywhere.** It has no servers, accounts, analytics or ads, and it makes no network requests of its own.
 
 ## What it reads
 
-InstaBlock runs only on `www.instagram.com`. To decide what to hide, it reads the following inside your browser tab:
+LibreScroll runs only on `www.instagram.com`. To decide what to hide, it reads the following inside your browser tab:
 
 - **The feed data Instagram sends to your browser**, such as who posted, whether you follow them, and whether something is an ad or a suggestion.
 - **Your numeric Instagram user ID**, from Instagram's `ds_user_id` cookie, so it never hides your own posts.
 
-This is used in the moment and is not saved. To find the feed data, InstaBlock checks whether data loaded by the page contains certain Instagram field names. Anything without them, such as your messages, is passed through without being examined further or saved. InstaBlock never reads your password and never acts on your behalf.
+This is used in the moment and is not saved. To find the feed data, LibreScroll checks whether data loaded by the page contains certain Instagram field names. Anything without them, such as your messages, is passed through without being examined further or saved. LibreScroll never reads your password and never acts on your behalf.
 
 ## What it stores
 
@@ -30,4 +30,4 @@ The use of information complies with the [Chrome Web Store User Data Policy](htt
 
 ## Changes and questions
 
-Changes to this policy are published on this page. For questions, [open an issue](https://github.com/oxedom/InstaBlock/issues). Issues are public, so leave out personal details.
+Changes to this policy are published on this page. For questions, [open an issue](https://github.com/oxedom/LibreScroll/issues). Issues are public, so leave out personal details.

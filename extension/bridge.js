@@ -1,10 +1,10 @@
 // Extension world: copies settings to where page.js can read them synchronously, and stores the counters.
 (async () => {
-  const KEY = 'instablock';
+  const KEY = 'librescroll';
 
   let pending = {};
   let timer;
-  document.addEventListener('instablock:hidden', (e) => {
+  document.addEventListener('librescroll:hidden', (e) => {
     try {
       for (const [kind, n] of Object.entries(JSON.parse(e.detail))) pending[kind] = (pending[kind] || 0) + Number(n);
     } catch { return; }

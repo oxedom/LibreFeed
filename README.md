@@ -1,6 +1,6 @@
-<p align="center"><img src="branding/logo.png" width="128" alt="InstaBlock logo"></p>
+<p align="center"><img src="branding/logo.png" width="128" alt="LibreScroll logo"></p>
 
-# InstaBlock
+# LibreScroll
 
 A browser extension that makes instagram.com show only people you follow. Works in Chrome, Firefox and Firefox for Android. Inspired by [F.B. Purity](https://www.fbpurity.com/).
 
@@ -77,4 +77,4 @@ pnpm run sign   # signed .xpi in web-ext-artifacts/
 
 ---
 
-InstaBlock is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram, Meta or F.B. Purity.
+LibreScroll is an independent project. It is not affiliated with, endorsed by or sponsored by Instagram, Meta or F.B. Purity.
