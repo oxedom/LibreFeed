@@ -8,7 +8,6 @@
 
 [Project page](https://oxedom.github.io/LibreFeed/) · [Install](#install) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
-![Illustration: a feed of four posts, two of them an ad and a suggestion. With LibreFeed only the two posts from followed accounts remain. Beside it, the settings popup.](store/images/screenshot-1.png)
 
 ## What it hides
 
