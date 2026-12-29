@@ -1,4 +1,4 @@
-![LibreFeed — A Feed of Choice](branding/header.png)
+![LibreFeed](branding/header.png)
 
 [![Release](https://img.shields.io/github/v/release/oxedom/LibreFeed?label=release&color=1a7f4b)](https://github.com/oxedom/LibreFeed/releases/latest)
 [![Tests](https://github.com/oxedom/LibreFeed/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/oxedom/LibreFeed/actions/workflows/test.yml)
