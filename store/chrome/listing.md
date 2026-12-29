@@ -4,7 +4,7 @@ Paste these into the [developer dashboard](https://chrome.google.com/webstore/de
 
 ## Package
 
-`web-ext-artifacts/librescroll-0.4.0.zip` (create it with `pnpm build`). The name and short summary come from the manifest.
+`web-ext-artifacts/librescroll-0.4.1.zip` (create it with `pnpm build`). The name and short summary come from the manifest.
 
 ## Store listing
 

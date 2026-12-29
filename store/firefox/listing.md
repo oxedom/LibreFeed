@@ -14,7 +14,7 @@ Then add the screenshots on the add-on's page at [addons.mozilla.org](https://ad
 
 ## On the website
 
-[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.4.0.zip` (create it with `pnpm build`).
+[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librescroll-0.4.1.zip` (create it with `pnpm build`).
 
 | Field | Value |
 |---|---|
