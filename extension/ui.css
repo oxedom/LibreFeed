@@ -2,6 +2,7 @@
 :root {
   color-scheme: light dark;
   --desk: #dce1e5;
+  --page: #fcfbf8;
   --face: #f5f5f1;
   --paper: #fff;
   --well: #f8f8f6;
@@ -26,6 +27,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --desk: #202327;
+    --page: #202327;
     --face: #303337;
     --paper: #24272b;
     --well: #2c2f33;

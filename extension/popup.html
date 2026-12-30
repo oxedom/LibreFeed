@@ -5,15 +5,15 @@
 <title>LibreFeed</title>
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="popup.css">
-<header class="toolbar">
-  <img src="icons/32.png" width="32" height="32" alt="">
+<header>
+  <img src="icons/128.png" width="40" height="40" alt="">
   <h1>LibreFeed</h1>
   <code id="version"></code>
 </header>
 <main>
   <form>
     <fieldset>
-      <legend>Hide</legend>
+      <legend><img src="feed.svg" alt="">Hide</legend>
       <label class="check"><input type="checkbox" name="suggested" checked>Suggested posts</label>
       <label class="check"><input type="checkbox" name="collabs" checked><span>Collabs with strangers<small>Includes someone you don't follow</small></span></label>
       <label class="check"><input type="checkbox" name="ads" checked>Ads</label>
@@ -21,28 +21,28 @@
       <label class="check"><input type="checkbox" name="reels" checked>Reels tab</label>
       <label class="check"><input type="checkbox" name="explore" checked><span>Explore grid<small>Search keeps working</small></span></label>
     </fieldset>
-    <fieldset>
-      <legend>Also hide</legend>
+    <details>
+      <summary><img src="more.svg" alt="">Also hide <small></small></summary>
       <label class="check"><input type="checkbox" name="stories"><span>Stories row<small>Friends' stories too</small></span></label>
       <label class="check"><input type="checkbox" name="likes">Like and view counts</label>
       <label class="check"><input type="checkbox" name="comments">Comments</label>
       <label class="check"><input type="checkbox" name="badge">Notification count</label>
       <label class="check"><input type="checkbox" name="threads">Threads links</label>
-    </fieldset>
-    <fieldset>
-      <legend>Home</legend>
+    </details>
+    <details>
+      <summary><img src="home.svg" alt="">Home <small></small></summary>
       <label class="check"><input type="checkbox" name="following"><span>Open the Following feed<small>Newest first, no stories</small></span></label>
       <label class="check"><input type="checkbox" name="inbox"><span>Open Messages instead<small>No feed at all</small></span></label>
-    </fieldset>
-    <fieldset>
-      <legend>Look</legend>
+    </details>
+    <details>
+      <summary><img src="look.svg" alt="">Look <small></small></summary>
       <label class="check"><input type="checkbox" name="grayscale">Black and white</label>
-    </fieldset>
+    </details>
   </form>
   <button class="primary" id="reload" hidden>Reload Instagram to apply</button>
   <p id="message" role="status"></p>
-  <details>
-    <summary><img src="chart.svg" width="16" height="16" alt=""><span id="counter">Hidden so far: <b id="posts">0 posts</b>, <b id="ads">0 ads</b></span></summary>
+  <details id="stats">
+    <summary><img src="chart.svg" alt=""><span id="counter">Hidden so far: <b id="posts">0 posts</b>, <b id="ads">0 ads</b></span></summary>
     <dl>
       <div><dt>Today</dt><dd id="today"></dd></div>
       <div><dt>Last 7 days</dt><dd id="week"></dd></div>

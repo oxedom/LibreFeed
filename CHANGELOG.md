@@ -5,6 +5,7 @@ Each version has a [tag](https://github.com/oxedom/LibreFeed/tags). Downloads ar
 ## Unreleased
 
 - New icon: a kitchen sieve.
+- The popup now looks like the project page, with drawn icons. The optional settings are in sections that open.
 - New options, off by default: hide the stories row, like and view counts, comments, the notification count or Threads links, open Home on Messages, and show Instagram in black and white.
 
 ## 0.5.3 · 2026-12-29

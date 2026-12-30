@@ -7,7 +7,7 @@ Instagram parses its embedded page data and its API responses with `JSON.parse`.
 - `hide.css`: the Reels tab, the sidebar box, the empty Explore spinner, Threads links and black and white.
 - `bridge.js`: copies settings to the page and saves the counts.
 - `stats.js`: the counts. All-time totals, plus one row per day for 30 days, in the extension's local storage. Something Instagram sends again is counted again.
-- `popup.*`: the toggles and the counts.
+- `popup.*`: the toggles and the counts. The SVGs beside it are its section icons.
 
 It makes no requests of its own, and nothing leaves the browser. If a rule throws, the page is shown unfiltered.
 
