@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 (0, eval)(readFileSync(new URL('../extension/rules.js', import.meta.url), 'utf8'));
-const { DEFAULTS, clean, mightMatch, reroute } = globalThis.__libreFeedRules;
+const { DEFAULTS, clean, mightMatch, reroute, fallback } = globalThis.__libreFeedRules;
 
 const FEED = 'xdt_api__v1__feed__timeline__connection';
 const REELS = 'xdt_api__v1__clips__home__connection_v2';
@@ -174,13 +174,13 @@ test('payloads that are not objects survive the like option', () => {
 });
 
 test('comments are switched off the way Instagram does it, without touching likes', () => {
-  const post = { comments_disabled: false, commenting_disabled_for_viewer: null, like_and_view_counts_disabled: false, preview_comments: [{ text: 'hi' }] };
+  const post = { comments_disabled: false, commenting_disabled_for_viewer: null, like_and_view_counts_disabled: false, preview_comments: [{ text: 'hi' }], comment_count: 9 };
   const page = () => feed({ media: media('friend', true, structuredClone(post)) });
   const read = (p) => Object.fromEntries(Object.keys(post).map((k) => [k, p.data[FEED].edges[0].node.media[k]]));
   let p = page(); run(p);
   assert.deepEqual(read(p), post);
   p = page(); run(p, { comments: true });
-  assert.deepEqual(read(p), { comments_disabled: true, commenting_disabled_for_viewer: true, like_and_view_counts_disabled: false, preview_comments: [] });
+  assert.deepEqual(read(p), { comments_disabled: true, commenting_disabled_for_viewer: true, like_and_view_counts_disabled: false, preview_comments: [], comment_count: 0 });
 });
 
 test('the notification count goes only when its option is on', () => {
@@ -190,6 +190,20 @@ test('the notification count goes only when its option is on', () => {
   p = page(); run(p, { badge: true });
   // Not null: Instagram then leaves the heart out of the menu.
   assert.deepEqual(p.data.xdt_notification_badge.badge_count, { total_count: 0, activity_badge_counts: { comments: null, likes: null, relationships: null, usertags: null } });
+});
+
+test('a feed that runs dry says so once the limit is reached, and not before', () => {
+  const ctx = {};
+  const page = () => ({ data: { [FEED]: { edges: [{ node: { media: media('stranger', false) } }], page_info: { has_next_page: true } } } });
+  for (let n = 1; n < 5; n++) { const p = page(); clean(p, DEFAULTS, ctx); assert.ok(!ctx.ranDry); assert.ok(p.data[FEED].page_info.has_next_page); }
+  const last = page(); clean(last, DEFAULTS, ctx);
+  assert.ok(ctx.ranDry);
+  assert.equal(last.data[FEED].page_info.has_next_page, false);
+});
+
+test('a dry Home falls back to the Following feed, and nothing else does', () => {
+  assert.equal(fallback('https://www.instagram.com/'), '/?variant=following');
+  for (const path of ['?variant=following', '?variant=favorites', 'explore/', 'friend/', 'direct/inbox/']) assert.equal(fallback(`https://www.instagram.com/${path}`), null);
 });
 
 test('Home can open on Messages, ahead of the Following feed', () => {

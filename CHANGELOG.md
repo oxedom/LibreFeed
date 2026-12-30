@@ -2,6 +2,12 @@
 
 Each version has a [tag](https://github.com/oxedom/LibreFeed/tags). Downloads are on the [releases page](https://github.com/oxedom/LibreFeed/releases).
 
+## 0.6.1 · 2026-12-30
+
+- Fixed: when Home had nothing left to show after filtering, it stayed blank. LibreFeed now opens the Following feed instead.
+- Fixed: hiding the notification count also removed the heart.
+- Fixed: hiding comments left their number behind.
+
 ## 0.6.0 · 2026-12-30
 
 - New icon: a kitchen sieve.

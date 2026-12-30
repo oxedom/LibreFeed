@@ -28,6 +28,12 @@
           if (Object.keys(hidden).length) {
             document.dispatchEvent(new CustomEvent('librefeed:hidden', { detail: JSON.stringify(hidden) }));
           }
+          if (ctx.ranDry) {
+            ctx.ranDry = false;
+            const to = viewerId() && rules.fallback(location.href);
+            const blank = ![...document.querySelectorAll('article')].some((post) => post.offsetHeight);
+            if (to && blank) location.replace(to);
+          }
         }
       } catch (e) {
         console.warn('[librefeed] filter failed, showing the page unfiltered', e);
