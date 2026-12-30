@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Paste these into the [developer dashboard](https://chrome.google.com/webstore/devconsole).
+[Releasing](../../DEVELOPING.md#releasing) submits each new version. Google has no API for the rest of this page, so paste changes into the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 
 Version 0.6.0 is ready to upload. Version 0.5.3 was submitted on 29 December 2026. Once Google approves it, the public page will be https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip. Then remove the "in review" notes from the README and project page.
 

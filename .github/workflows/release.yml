@@ -1,16 +1,28 @@
-# Pushing a tag such as v0.5.3 publishes a GitHub release. It does not submit anything to the stores.
+# Pushing a tag such as v0.5.3 publishes a GitHub release, then submits the same ZIPs to both stores.
+# Run it by hand to submit an existing release again.
 name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Released tag to submit, such as v0.6.0
+        required: true
+      store:
+        type: choice
+        options: [both, firefox, chrome]
 permissions:
-  contents: write
+  contents: read
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+  GH_TOKEN: ${{ github.token }}
 jobs:
   release:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    env:
-      TAG: ${{ github.ref_name }}
-      GH_TOKEN: ${{ github.token }}
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,10 +36,60 @@ jobs:
         run: cmp "downloads/librefeed-${TAG#v}-source.zip" "web-ext-artifacts/librefeed-${TAG#v}-source.zip"
       - name: Take the notes from the changelog
         run: |
-          awk -v heading="## ${TAG#v} " 'index($0, heading) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
-          grep -q . notes.md
-          echo "**Install:** download the ZIP for your browser, unzip it and [load the folder](https://github.com/oxedom/LibreFeed#install-from-the-zip). These ZIPs are unsigned." >> notes.md
+          sh store/notes.sh "${TAG#v}" > notes.md
+          printf '\n%s\n' "**Install:** download the ZIP for your browser, unzip it and [load the folder](https://github.com/oxedom/LibreFeed#install-from-the-zip). These ZIPs are unsigned." >> notes.md
       - name: Publish
         run: |
           gh release create "$TAG" --verify-tag --title "LibreFeed ${TAG#v}" --notes-file notes.md \
             "web-ext-artifacts/librefeed-${TAG#v}-chrome.zip" "web-ext-artifacts/librefeed-${TAG#v}-firefox.zip"
+
+  firefox:
+    needs: release
+    if: ${{ !failure() && !cancelled() && inputs.store != 'chrome' }}
+    runs-on: ubuntu-latest
+    environment: stores
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - run: gh release download "$TAG" -p '*-firefox.zip'
+      - name: Submit to Firefox Add-ons
+        run: sh store/publish-firefox.sh "librefeed-${TAG#v}-firefox.zip"
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+      - name: Update the icon and screenshots
+        run: node store/firefox/images.mjs
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+          WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+
+  # Skipped until store/chrome/setup.sh has been run and its variables are set.
+  chrome:
+    needs: release
+    if: ${{ !failure() && !cancelled() && inputs.store != 'firefox' && vars.CHROME_PUBLISHER_ID != '' }}
+    runs-on: ubuntu-latest
+    environment: stores
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: gh release download "$TAG" -p '*-chrome.zip'
+      - uses: google-github-actions/auth@v3
+        id: google
+        with:
+          workload_identity_provider: ${{ vars.CHROME_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.CHROME_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/chromewebstore
+          create_credentials_file: false
+      - name: Submit to the Chrome Web Store
+        run: sh store/publish-chrome.sh "librefeed-${TAG#v}-chrome.zip"
+        env:
+          CHROME_TOKEN: ${{ steps.google.outputs.access_token }}
+          CHROME_PUBLISHER_ID: ${{ vars.CHROME_PUBLISHER_ID }}
