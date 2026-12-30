@@ -37,34 +37,50 @@ Then run `node store/firefox/images.mjs` to replace the icon and screenshots.
 **Summary** (250 characters at most)
 
 ```
-See only people you follow on Instagram. Hides suggested posts, ads, collabs with strangers, suggested people, the Reels tab and the Explore grid. No tracking, no servers, open source.
+Choose what you see on Instagram. Hides suggested posts, ads, collabs with strangers, Reels and the Explore grid. Can also hide stories, likes, comments and more, or open on your messages. No tracking, open source.
 ```
 
 **Description** (Markdown)
 
 ```
-See only the people you follow on Instagram.
+Choose what you see on Instagram.
 
-On instagram.com, LibreFeed hides these items by default.
+LibreFeed takes out the parts of instagram.com you never asked for. If you want a quieter Instagram, it can hide a lot more. There are 14 options, each with its own checkbox.
 
-* Suggested posts from accounts you don't follow
-* Collabs with strangers: "friend and someone you don't follow"
-* Ads in the feed and in stories
-* Suggested people in the sidebar and on profiles
-* The Reels tab
-* The Explore grid (search keeps working)
+**On from the start**
 
-You can still search, read messages, view profiles and play a Reel sent by a friend.
+* **Suggested posts**: posts from accounts you don't follow
+* **Collabs with strangers**: joint posts that include someone you don't follow
+* **Ads**: in the feed and in stories
+* **Suggested people**: in the feed, in the sidebar and on profiles
+* **Reels tab**: the tab, and Reels from strangers. A Reel a friend sends you still plays
+* **Explore grid**: the grid goes, search keeps working
 
-Each filter has a checkbox. More options are off until you turn them on: hide the stories row, like and view counts, comments, the notification count or Threads links, or show Instagram in black and white. Home can also open on your messages, or on the Following feed, which shows the newest posts first, without stories.
+**Hide more, if you want**
 
-Select the counter for a 30-day chart. Counts stay on your device.
+* **Stories row**: the stories at the top of Home, friends' stories included
+* **Like and view counts**: the numbers on posts
+* **Comments**: the comments and the box to write one
+* **Notification count**: the number on the heart. The count on Messages stays
+* **Threads links**
+
+**Change how Instagram opens and looks**
+
+* **Open the Following feed**: Home shows the newest posts first, without stories
+* **Open Messages instead**: Home opens your messages, so there is no feed at all
+* **Black and white**: Instagram without color
+
+**See what it hid**
+Open LibreFeed from the toolbar to see how many posts and ads it has hidden: today, in the last 7 days and in total, with a chart of the last 30 days.
+
+**The rest still works**
+You can still search, read messages, view profiles and play a Reel sent by a friend. LibreFeed reads Instagram's own data, not the words on the page, so it works in any language.
 
 **Desktop and Android**
 Works in Firefox on your computer and in Firefox for Android. On a phone, use instagram.com in Firefox: extensions can't change the Instagram app.
 
 **Private**
-LibreFeed has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com.
+LibreFeed has no servers, no accounts and no tracking. It works entirely inside your browser, and only on www.instagram.com. Your settings and counts stay on your device.
 
 **Open source**
 Read the code or report a problem on [GitHub](https://github.com/oxedom/LibreFeed).
