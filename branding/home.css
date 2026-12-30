@@ -12,8 +12,7 @@ main {
   display: grid; grid-template-columns: 1fr 280px; gap: clamp(25px, 6vw, 60px);
   padding: 32px 0; align-items: start;
 }
-.lake { display: block; width: 100%; height: auto; border-radius: 2px }
-h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.4px; margin: 20px 0 6px }
+h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.4px; margin: 0 0 6px }
 p, figure { margin: 0 }
 section > p { max-width: 45ch; font-size: 15px }
 .download { margin: 21px 0; gap: 18px; line-height: 1.4; flex-wrap: wrap }
