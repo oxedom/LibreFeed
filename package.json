@@ -9,6 +9,6 @@
     "lint": "pnpm dlx web-ext@10 lint -s extension",
     "build": "pnpm dlx web-ext@10 build -s extension --overwrite-dest",
     "sign": "pnpm dlx web-ext@10 sign -s extension --channel=unlisted",
-    "publish:firefox": "pnpm dlx web-ext@10 sign -s extension --channel=listed --amo-metadata=store/firefox/metadata.json --approval-timeout=0"
+    "publish:firefox": "sh store/publish-firefox.sh"
   }
 }

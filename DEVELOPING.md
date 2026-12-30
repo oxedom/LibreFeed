@@ -44,7 +44,27 @@ git tag -a v0.5.4 -m 'LibreFeed 0.5.4'
 git push origin v0.5.4
 ```
 
-The [release workflow](.github/workflows/release.yml) checks the tag against the manifest, runs the tests, checks that the ZIP in `downloads/` matches the source and publishes the Chrome and Firefox ZIPs with the changelog entry. The stores are separate: see the [Chrome](store/chrome/listing.md) and [Firefox](store/firefox/listing.md) listings.
+The [release workflow](.github/workflows/release.yml) checks the tag against the manifest, runs the tests, checks that the ZIP in `downloads/` matches the source and publishes the Chrome and Firefox ZIPs with the changelog entry. It then submits the same ZIPs to both stores, where they go public once approved.
+
+| | Firefox | Chrome |
+|---|---|---|
+| New version | Automatic | Automatic |
+| Listing text | Automatic, from [metadata.json](store/firefox/metadata.json) | By hand, from the [listing](store/chrome/listing.md) |
+| Release notes | Automatic, from the changelog | None |
+| Images | By hand | By hand |
+
+If a store refuses a version, the release stays up and only that job fails. Chrome waits for one review at a time: when the earlier version is approved, choose **Re-run failed jobs**. To submit an existing release:
+
+```sh
+gh workflow run release.yml -f tag=v0.6.0 -f store=both   # or firefox, chrome
+```
+
+### Store access
+
+The keys belong to the `stores` environment on GitHub, which only `main` and `v*` tags can use.
+
+- **Firefox**: the secrets `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`, from [addons.mozilla.org](https://addons.mozilla.org/developers/addon/api/key/).
+- **Chrome**: no stored key. GitHub signs in to Google as a service account. Run [setup.sh](store/chrome/setup.sh) once in [Cloud Shell](https://shell.cloud.google.com) and follow what it prints. Until then the Chrome job is skipped.
 
 ## Signing
 
