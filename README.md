@@ -39,7 +39,7 @@ You can also have Home open on Instagram's Following feed, which shows the newes
 - **Chrome** — [Chrome Web Store](https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip)
 - **Firefox and Firefox for Android** — [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/librefeed/)
 
-Both stores are still reviewing LibreFeed. The links open once it is approved. Until then, install from the ZIP.
+Mozilla is still reviewing LibreFeed, so the Firefox link opens once it is approved. Until then, install from the ZIP.
 
 ### Install from the ZIP
 

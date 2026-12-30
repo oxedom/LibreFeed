@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "LibreFeed",
-  "version": "0.6.0",
-  "description": "See only people you follow on Instagram. Hide suggestions, ads, collabs with strangers, the Reels tab and the Explore grid.",
+  "version": "0.6.1",
+  "description": "Choose what you see on Instagram. Hide ads, suggestions, Reels and Explore, or also stories, likes and comments. No tracking.",
   "minimum_chrome_version": "111",
   "browser_specific_settings": {
     "gecko": {

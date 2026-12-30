@@ -1,6 +1,6 @@
 # Firefox Add-ons listing
 
-Version 0.6.0 is ready to upload. Version 0.5.3 was submitted on 29 December 2026 and is waiting for review. Once Mozilla approves it, the public page will be https://addons.mozilla.org/firefox/addon/librefeed/. Then remove the "in review" notes from the README and project page.
+Mozilla has not approved the first version yet. Once it does, the public page will be https://addons.mozilla.org/firefox/addon/librefeed/. Then remove the "in review" notes from the README and project page.
 
 One listing covers Firefox on desktop and Android. [Releasing](../../DEVELOPING.md#releasing) submits each version with the text in `metadata.json`. The two ways below are for doing it by hand. Submit each version number only once.
 
@@ -9,14 +9,14 @@ One listing covers Firefox on desktop and Android. [Releasing](../../DEVELOPING.
 Uses `metadata.json`, so there is nothing to paste. Needs [API credentials](https://addons.mozilla.org/developers/addon/api/key/), entered as described in [the signing instructions](../../DEVELOPING.md#signing). **This makes the listing public** once Mozilla approves it.
 
 ```sh
-pnpm run publish:firefox web-ext-artifacts/librefeed-0.6.0-firefox.zip
+pnpm run publish:firefox web-ext-artifacts/librefeed-VERSION-firefox.zip
 ```
 
 Then run `node store/firefox/images.mjs` to replace the icon and screenshots.
 
 ## On the website
 
-[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librefeed-0.6.0-firefox.zip` (create it with `store/package.sh`).
+[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librefeed-VERSION-firefox.zip` (create it with `store/package.sh`).
 
 | Field | Value |
 |---|---|

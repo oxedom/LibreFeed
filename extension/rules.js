@@ -95,7 +95,10 @@ globalThis.__libreFeedRules = (() => {
     if (conn.edges.length) ctx.emptyPages = 0;
     else if (first) {
       ctx.emptyPages = (ctx.emptyPages || 0) + 1;
-      if (ctx.emptyPages >= MAX_EMPTY_PAGES && conn.page_info) conn.page_info.has_next_page = false;
+      if (ctx.emptyPages >= MAX_EMPTY_PAGES && conn.page_info) {
+        conn.page_info.has_next_page = false;
+        ctx.ranDry = true; // page.js opens the Following feed if this leaves Home blank
+      }
       conn.edges = [standIn(first)];
     }
   }
@@ -135,8 +138,17 @@ globalThis.__libreFeedRules = (() => {
       const o = stack.pop();
       for (const key of keys) if (key in o) o[key] = true;
       if (comments && Array.isArray(o.preview_comments)) o.preview_comments = [];
+      // Turning comments off removes the button but leaves its number behind. Instagram shows no number for 0.
+      if (comments && typeof o.comment_count === 'number') o.comment_count = 0;
       for (const v of Object.values(o)) if (v && typeof v === 'object') stack.push(v);
     }
+  }
+
+  // What Instagram sends when there are no notifications: a total of 0, and null for each kind.
+  function zero(badge) {
+    if ('total_count' in badge) badge.total_count = 0;
+    const kinds = badge.activity_badge_counts;
+    if (kinds) for (const kind in kinds) kinds[kind] = null;
   }
 
   // Edits a parsed payload in place, and calls count(kind, howMany) for what it removes.
@@ -165,7 +177,8 @@ globalThis.__libreFeedRules = (() => {
         } else if (key === STORIES) {
           if (s.stories && Array.isArray(v?.tray)) v.tray = [];
         } else if (key === BADGE) {
-          if (s.badge && v?.badge_count) v.badge_count = null;
+          // Instagram sends zeros when there is nothing new. Without the counts it drops the whole heart.
+          if (s.badge && v?.badge_count) zero(v.badge_count);
         } else if (key === 'ayml') {
           if (s.people && Array.isArray(v?.groups)) {
             // Instagram sends the sidebar's accounts, then a longer list repeating them. Count what the box would have shown.
@@ -204,5 +217,11 @@ globalThis.__libreFeedRules = (() => {
     return null;
   }
 
-  return { DEFAULTS, mightMatch, isConnected, classify, clean, reroute };
+  // Where to go when Home ran dry: the Following feed, which has no suggestions. Null anywhere else, so it can't loop.
+  function fallback(href) {
+    const url = new URL(href);
+    return url.pathname === '/' && !url.searchParams.has('variant') ? '/?variant=following' : null;
+  }
+
+  return { DEFAULTS, mightMatch, isConnected, classify, clean, reroute, fallback };
 })();
