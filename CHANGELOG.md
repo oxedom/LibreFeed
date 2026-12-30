@@ -2,7 +2,7 @@
 
 Each version has a [tag](https://github.com/oxedom/LibreFeed/tags). Downloads are on the [releases page](https://github.com/oxedom/LibreFeed/releases).
 
-## Unreleased
+## 0.6.0 · 2026-12-30
 
 - New icon: a kitchen sieve.
 - The popup now looks like the project page, with drawn icons. The optional settings are in sections that open.

@@ -12,34 +12,28 @@ i { display: block; background-image: url(../branding/posts.png); background-siz
 h2 { margin: 0 0 12px; font-size: 23px }
 .popup { display: block; outline: 1px solid #8c9299 }
 .feed { display: grid; grid-template-rows: 44px 1fr 44px 1fr; width: 370px; height: 520px; outline: 1px solid #8c9299; background: white }
-.feed.before { grid-template-rows: repeat(4, 41px 1fr) }
+.feed.before { grid-template-rows: repeat(3, 41px 1fr) }
 .feed p { margin: 0; padding: 0 14px; display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: bold }
 .feed span { font-size: 16px; font-weight: normal; color: #545b62 }
 footer { position: absolute; bottom: 6px; left: 6px; right: 6px; font-size: 17px; padding: 6px 14px; color: #515963 }
 .states { justify-content: space-evenly }
-.states .popup { width: 320px }
+.states .popup { width: 250px }
 #screenshot-3, #screenshot-4 { display: flex; align-items: center; justify-content: space-evenly; padding-bottom: 30px }
 #screenshot-3 div, #screenshot-4 div { width: 510px; font-size: 26px }
 #screenshot-3 h2, #screenshot-4 h2 { font-size: 38px }
 .graphite { background: #24272b; color: #f5f4f0 }
 .graphite footer { color: #c0c6cd }
-#promo-small, #promo-marquee { display: flex; align-items: center; justify-content: center; background: #eeede9 }
+#promo-small, #promo-marquee { display: flex; align-items: center; justify-content: center; background: #faf9f5 }
 #promo-small { width: 440px; height: 280px; flex-direction: column; font-size: 20px }
 #promo-small b { font-size: 40px; line-height: 1.1; margin-bottom: 10px }
 #promo-small p { margin: 0 0 12px }
 #promo-marquee { width: 1400px; height: 560px; justify-content: space-evenly; font-size: 36px; line-height: 1.25 }
 #promo-marquee b { display: block; font-size: 68px }
 #promo-marquee p { margin: 10px 0 36px }
-.photos { position: relative; width: 570px; height: 430px }
-.photos i { position: absolute; width: 392px; height: 264px; border: 10px solid #fff; outline: 1px solid #858a90; transform: rotate(-6deg) }
-.photos .cat { bottom: 0; right: 0; transform: rotate(6deg) }
-.before .lake { background-position: 0 25% }
-.feed:not(.before) .lake { background-position: 0 10% }
 .feed:not(.before) .cat { background-position: 0 95% }
-.photos .lake { background-position: 0 0 }
-.photos .cat { background-position: 0 100% }
 #readme, #social { display: flex; align-items: center; justify-content: center; background: #faf9f5; border: 0; padding: 0 }
 #readme { width: 940px; height: 200px }
 #readme img { width: 176px }
 #social { height: 640px }
 #social img { width: 480px }
+.feed:not(.before) .bike { background-position: 100% 93% }
