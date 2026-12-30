@@ -2,6 +2,10 @@
 
 Each version has a [tag](https://github.com/oxedom/LibreFeed/tags). Downloads are on the [releases page](https://github.com/oxedom/LibreFeed/releases).
 
+## Unreleased
+
+- New icon: a kitchen sieve.
+
 ## 0.5.3 · 2026-12-29
 
 - Renamed from LibreScroll to LibreFeed. The Firefox add-on ID is now `@librefeed`, so Firefox treats it as a new add-on: remove the old one and choose your filters again.

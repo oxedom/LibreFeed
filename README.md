@@ -36,7 +36,7 @@ Download the Chrome or Firefox ZIP from the [latest release](https://github.com/
 - **Chrome** — Open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the folder.
 - **Firefox** — In `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `manifest.json`. It lasts until restart.
 
-Reload Instagram. Open the yellow colander to change filters or check counts.
+Reload Instagram. Open the sieve to change filters or check counts.
 
 ### Firefox for Android
 

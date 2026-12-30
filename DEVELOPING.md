@@ -23,7 +23,7 @@ pnpm build   # unsigned zip in web-ext-artifacts/
 
 ## Settings and counts
 
-Open the yellow colander in the browser toolbar. Change a checkbox and choose **Reload Instagram to apply**. **Hidden so far** counts suggested posts and hidden collabs together, with ads counted separately. Click the counter for all filters, including suggested people, Reels and Explore posts. The chart covers the last 30 days.
+Open the sieve in the browser toolbar. Change a checkbox and choose **Reload Instagram to apply**. **Hidden so far** counts suggested posts and hidden collabs together, with ads counted separately. Click the counter for all filters, including suggested people, Reels and Explore posts. The chart covers the last 30 days.
 
 ## Project files
 

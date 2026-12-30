@@ -2,7 +2,7 @@
 
 Open [the design system](index.html) for the popup states, colours, type and controls. All assets are local. The catalog and the project page need no build step.
 
-The built-in image generator produced two sheets. [The three marks](marks.png) show a colander, letter slot and funnel. The colander is the master in [logo-source.png](logo-source.png), with a [simplified 16px drawing](icons/colander-16.svg) for small toolbars. The other toolbar objects are individual SVG drawings. [The illustrated posts](posts.png) supply the four scenes in [the store artwork](../store/artwork.html). The accounts and counts are invented.
+The built-in image generator produced two sheets. [The three marks](marks.png) show a colander, letter slot and funnel. They were the first proposals, and the colander was the logo until 0.5.3. The logo is now a sieve: the master is [logo-source.png](logo-source.png), with a [simplified drawing](icons/sieve-16.svg) for the 16px and 22px icons. The other toolbar objects are individual SVG drawings. [The illustrated posts](posts.png) supply the four scenes in [the store artwork](../store/artwork.html). The accounts and counts are invented.
 
 ## Captures
 
