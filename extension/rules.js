@@ -139,6 +139,13 @@ globalThis.__libreFeedRules = (() => {
     }
   }
 
+  // What Instagram sends when there are no notifications: a total of 0, and null for each kind.
+  function zero(badge) {
+    if ('total_count' in badge) badge.total_count = 0;
+    const kinds = badge.activity_badge_counts;
+    if (kinds) for (const kind in kinds) kinds[kind] = null;
+  }
+
   // Edits a parsed payload in place, and calls count(kind, howMany) for what it removes.
   function clean(root, s, ctx = {}, count = () => {}) {
     const stack = [root];
@@ -165,7 +172,8 @@ globalThis.__libreFeedRules = (() => {
         } else if (key === STORIES) {
           if (s.stories && Array.isArray(v?.tray)) v.tray = [];
         } else if (key === BADGE) {
-          if (s.badge && v?.badge_count) v.badge_count = null;
+          // Instagram sends zeros when there is nothing new. Without the counts it drops the whole heart.
+          if (s.badge && v?.badge_count) zero(v.badge_count);
         } else if (key === 'ayml') {
           if (s.people && Array.isArray(v?.groups)) {
             // Instagram sends the sidebar's accounts, then a longer list repeating them. Count what the box would have shown.

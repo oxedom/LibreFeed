@@ -184,11 +184,12 @@ test('comments are switched off the way Instagram does it, without touching like
 });
 
 test('the notification count goes only when its option is on', () => {
-  const page = () => ({ data: { xdt_notification_badge: { badge_count: { total_count: 3 } } } });
+  const page = () => ({ data: { xdt_notification_badge: { badge_count: { total_count: 3, activity_badge_counts: { comments: 1, likes: 2, relationships: null, usertags: null } } } } });
   let p = page(); run(p);
   assert.equal(p.data.xdt_notification_badge.badge_count.total_count, 3);
   p = page(); run(p, { badge: true });
-  assert.equal(p.data.xdt_notification_badge.badge_count, null);
+  // Not null: Instagram then leaves the heart out of the menu.
+  assert.deepEqual(p.data.xdt_notification_badge.badge_count, { total_count: 0, activity_badge_counts: { comments: null, likes: null, relationships: null, usertags: null } });
 });
 
 test('Home can open on Messages, ahead of the Following feed', () => {
