@@ -14,7 +14,13 @@ main {
 h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.4px; margin: 0 0 6px }
 p, figure { margin: 0 }
 section > p { max-width: 45ch; font-size: 15px }
-.download { margin: 21px 0; gap: 18px; line-height: 1.4; flex-wrap: wrap }
+.stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 21px 0 12px }
+.stores a { flex-direction: column; gap: 0; min-height: 58px; text-decoration: none; line-height: 1.35 }
+.stores b { font-size: 16px }
+.stores small { font-weight: normal }
+.stores .primary small { color: inherit }
+section > .note { max-width: none; margin-bottom: 21px; font-size: 13px; color: var(--muted) }
+.download { margin: 6px 0 14px; gap: 18px; line-height: 1.4; flex-wrap: wrap }
 .download a { min-height: 40px; text-decoration: none; padding-inline: 20px }
 section details { border-top: 1px solid var(--rule) }
 summary { color: var(--link); text-decoration: underline; text-underline-offset: 2px; cursor: pointer }

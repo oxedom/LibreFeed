@@ -25,24 +25,20 @@
   <section>
     <h2>A Feed of Choice</h2>
     <p>See only people you follow on instagram.com, without ads or suggestions. Search and messages still work.</p>
-    <div class="download" id="install">
-      <a class="button primary" download href="downloads/librefeed-0.6.1-source.zip">Download source ZIP</a>
-      <div><code>0.6.1</code> · 53.6 KiB<br><small>Unsigned · 30 Dec 2026</small></div>
+    <div class="stores" id="install">
+      <a class="button primary" href="https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip"><b>Add to Chrome</b><small>Chrome Web Store</small></a>
+      <a class="button" href="https://addons.mozilla.org/firefox/addon/librefeed/"><b>Add to Firefox</b><small>In review at Mozilla</small></a>
     </div>
-    <details id="chrome">
-      <summary>Chrome</summary>
-      <p>Install it from the <a href="https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip">Chrome Web Store</a>.</p>
-      <p>To install the ZIP instead, unzip the download. In <code>chrome://extensions</code>, enable <b>Developer mode</b>, choose <b>Load unpacked</b> and select the folder. Reload Instagram.</p>
-    </details>
-    <details id="firefox">
-      <summary>Firefox <small>Store page in review</small></summary>
-      <p>The <a href="https://addons.mozilla.org/firefox/addon/librefeed/">Firefox Add-ons page</a> opens once Mozilla approves it. Until then, install the ZIP.</p>
-      <p>Unzip the download. In <code>about:debugging#/runtime/this-firefox</code>, choose <b>Load Temporary Add-on</b> and select <code>manifest.json</code>. Reload Instagram. Firefox removes it at restart.</p>
-    </details>
-    <details id="android">
-      <summary>Firefox for Android <small>Store page in review</small></summary>
-      <p>It will install from the same <a href="https://addons.mozilla.org/firefox/addon/librefeed/">Firefox Add-ons page</a>.</p>
-      <p>The ZIP won’t install on Android. If you have a Mozilla-signed copy, follow the <a href="https://github.com/oxedom/LibreFeed#firefox-for-android">Android instructions</a>. Use Firefox to browse Instagram.</p>
+    <p class="note">Firefox, for desktop and Android, is waiting for Mozilla’s approval. On desktop, you can <a href="#zip">install the ZIP</a> now.</p>
+    <details>
+      <summary>Install from the ZIP <small>Unsigned</small></summary>
+      <div class="download" id="zip">
+        <a class="button" download href="downloads/librefeed-0.6.1-source.zip">Download source ZIP</a>
+        <div><code>0.6.1</code> · 53.6 KiB<br><small>30 Dec 2026</small></div>
+      </div>
+      <p id="chrome"><b>Chrome:</b> unzip the download. In <code>chrome://extensions</code>, enable <b>Developer mode</b>, choose <b>Load unpacked</b> and select the folder. Reload Instagram.</p>
+      <p id="firefox"><b>Firefox:</b> unzip the download. In <code>about:debugging#/runtime/this-firefox</code>, choose <b>Load Temporary Add-on</b> and select <code>manifest.json</code>. Reload Instagram. Firefox removes it at restart.</p>
+      <p id="android"><b>Firefox for Android:</b> the ZIP won’t install. If you have a Mozilla-signed copy, follow the <a href="https://github.com/oxedom/LibreFeed#firefox-for-android">Android instructions</a>. Use Firefox to browse Instagram.</p>
     </details>
   </section>
   <figure>

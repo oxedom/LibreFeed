@@ -8,31 +8,37 @@
 
 [Project page](https://oxedom.github.io/LibreFeed/) · [Install](#install) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
+## Features
 
-## What it hides
+Fourteen options, each with its own checkbox.
+
+### On from the start
 
 | Filter | What goes away |
 |---|---|
 | **Suggested posts** | Posts from accounts you don't follow |
-| **Collabs with strangers** | Joint posts that include someone you don't follow |
+| **Collabs with strangers** | Joint posts that include anyone you don't follow |
 | **Ads** | Ads in the feed and in stories |
 | **Suggested people** | "Suggested for you" in the feed, the sidebar and on profiles |
-| **Reels tab** | The tab, and Reels from strangers. A Reel a friend sends you still plays |
+| **Reels tab** | The tab, and Reels from strangers. A Reel you open directly, such as one from a friend's message, still plays |
 | **Explore grid** | The grid. Search keeps working |
 
-All six are on from the start, and each has its own checkbox. More options are off until you turn them on:
+### Off until you turn them on
 
-| Option | What it does |
-|---|---|
-| **Stories row** | Hides the row of stories on Home, friends' stories included |
-| **Like and view counts** | Hides the numbers on posts |
-| **Comments** | Hides comments and the box to write one |
-| **Notification count** | Hides the count on the heart. The count on Messages stays |
-| **Threads links** | Hides links to Threads |
-| **Open Messages instead** | Home opens your messages, so there is no feed at all |
-| **Black and white** | Shows Instagram without color |
+| Section | Option | What it does |
+|---|---|---|
+| Also hide | **Stories row** | Hides the row of stories on Home, friends' stories included |
+| Also hide | **Like and view counts** | Hides the numbers on posts |
+| Also hide | **Comments** | Hides comments and the box to write one |
+| Also hide | **Notification count** | Hides the count on the heart. The count on Messages stays |
+| Also hide | **Threads links** | Hides links to Threads |
+| Home | **Open the Following feed** | Home shows the newest posts first, without stories |
+| Home | **Open Messages instead** | Home opens your messages, so there is no feed at all. If both Home options are on, this one wins |
+| Look | **Black and white** | Shows Instagram without color |
 
-You can also have Home open on Instagram's Following feed, which shows the newest posts first, without stories.
+### Counts
+
+The popup shows how many items LibreFeed has hidden today, in the last 7 days and in total, with a chart of the last 30 days and a total for each of the six filters above.
 
 ## Install
 
@@ -48,7 +54,7 @@ Download the Chrome or Firefox ZIP from the [latest release](https://github.com/
 - **Chrome** — Open `chrome://extensions`, enable **Developer mode**, then **Load unpacked** and select the folder.
 - **Firefox** — In `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on** and select `manifest.json`. It lasts until restart.
 
-Reload Instagram. Open the sieve to change filters or check counts.
+Reload Instagram. Open the sieve to change options or check counts. After a change, choose **Reload Instagram to apply**.
 
 ### Firefox for Android
 
@@ -63,6 +69,9 @@ Until the store page opens, this requires a Mozilla-signed `.xpi`. In **Settings
 ## How it works
 
 Instagram sends your browser a list of posts, and each one says whether it is an ad and whether you follow its author. LibreFeed removes the unwanted ones from that list before Instagram draws the page. It doesn't look at label text, so it works in any language.
+
+- If filtering leaves Home empty, LibreFeed opens the Following feed instead of a blank page.
+- If a filter breaks, Instagram shows unfiltered.
 
 When Instagram changes its site, something may slip through until LibreFeed is updated. The Instagram app is not affected. [More about how it works](DEVELOPING.md).
 
