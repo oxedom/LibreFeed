@@ -2,7 +2,7 @@
 
 Open [the design system](index.html) for the popup states, colours, type and controls. All assets are local. The catalog and the project page need no build step.
 
-The built-in image generator produced two sheets. [The three marks](marks.png) show a colander, letter slot and funnel. They were the first proposals, and the colander was the logo until 0.5.3. The logo is now a sieve: the master is [logo-source.png](logo-source.png), with a [simplified drawing](icons/sieve-16.svg) for the 16px and 22px icons. The other toolbar objects are individual SVG drawings. [The illustrated posts](posts.png) supply the four scenes in [the store artwork](../store/artwork.html). The accounts and counts are invented.
+The built-in image generator produced two sheets. [The three marks](marks.png) show a colander, letter slot and funnel. They were the first proposals, and the colander was the logo until 0.5.3. The logo is now a sieve: the master is [logo-source.png](logo-source.png), with a [simplified drawing](icons/sieve-16.svg) for the 16px and 22px icons. The other toolbar objects are individual SVG drawings. [The illustrated posts](posts.png) supply the scenes in [the store artwork](../store/artwork.html). The accounts and counts are invented.
 
 ## Captures
 
@@ -10,7 +10,7 @@ Use a clean profile with the unpacked extension. Capture the popup body in light
 
 - First run uses empty storage.
 - Normal use shows 1,189 suggested posts, 15 collabs, 87 ads, 208 suggested people, 43 Reels and 120 Explore items.
-- For the changed state, check Open the Following feed.
+- For the changed state, open Home and check Open the Following feed.
 - For the breakdown, undo that change and select the counter.
 
 Open the store artwork in a desktop browser with a light theme at 100% zoom and a viewport at least 1440px wide. Capture `readme` at 2× for [header.png](header.png). If the header capture picks up a stray line along its top edge, crop it. Capture each store section at 1× and use its ID as the PNG filename in [store/images](../store/images), except `social`, which becomes [social.png](social.png) for link previews. The first screenshot pairs two illustrated feeds with the actual settings popup. The other three show desktop states, the touch layout and counts.

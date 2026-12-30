@@ -1,6 +1,6 @@
 # Firefox Add-ons listing
 
-Version 0.5.3 was submitted on 29 December 2026 and is waiting for review. Once Mozilla approves it, the public page will be https://addons.mozilla.org/firefox/addon/librefeed/. Then remove the "in review" notes from the README and project page.
+Version 0.6.0 is ready to upload. Version 0.5.3 was submitted on 29 December 2026 and is waiting for review. Once Mozilla approves it, the public page will be https://addons.mozilla.org/firefox/addon/librefeed/. Then remove the "in review" notes from the README and project page.
 
 One listing covers Firefox on desktop and Android. There are two ways to submit it. Submit each version number only once.
 
@@ -16,7 +16,7 @@ Then add the screenshots on the add-on's page at [addons.mozilla.org](https://ad
 
 ## On the website
 
-[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librefeed-0.5.3-firefox.zip` (create it with `store/package.sh`).
+[Submit a new add-on](https://addons.mozilla.org/developers/addon/submit/distribution), choose **On this site**, and upload `web-ext-artifacts/librefeed-0.6.0-firefox.zip` (create it with `store/package.sh`).
 
 | Field | Value |
 |---|---|
@@ -56,7 +56,7 @@ On instagram.com, LibreFeed hides these items by default.
 
 You can still search, read messages, view profiles and play a Reel sent by a friend.
 
-Each filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.
+Each filter has a checkbox. More options are off until you turn them on: hide the stories row, like and view counts, comments, the notification count or Threads links, or show Instagram in black and white. Home can also open on your messages, or on the Following feed, which shows the newest posts first, without stories.
 
 Select the counter for a 30-day chart. Counts stay on your device.
 

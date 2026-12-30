@@ -2,11 +2,11 @@
 
 Paste these into the [developer dashboard](https://chrome.google.com/webstore/devconsole).
 
-Version 0.5.3 was submitted on 29 December 2026. Once Google approves it, the public page will be https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip. Then remove the "in review" notes from the README and project page.
+Version 0.6.0 is ready to upload. Version 0.5.3 was submitted on 29 December 2026. Once Google approves it, the public page will be https://chromewebstore.google.com/detail/bihamlgecindjjkaijmfbjanjjmjfmip. Then remove the "in review" notes from the README and project page.
 
 ## Package
 
-`web-ext-artifacts/librefeed-0.5.3-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
+`web-ext-artifacts/librefeed-0.6.0-chrome.zip` (create it with `store/package.sh`). The name and short summary come from the manifest.
 
 ## Store listing
 
@@ -26,7 +26,7 @@ On instagram.com, LibreFeed hides these items by default.
 
 You can still search, read messages, view profiles and play a Reel sent by a friend.
 
-Each filter has a checkbox. You can also open Home on the Following feed. It shows the newest posts first, without stories.
+Each filter has a checkbox. More options are off until you turn them on: hide the stories row, like and view counts, comments, the notification count or Threads links, or show Instagram in black and white. Home can also open on your messages, or on the Following feed, which shows the newest posts first, without stories.
 
 Select the counter for a 30-day chart. Counts stay on your device.
 
@@ -60,13 +60,13 @@ LibreFeed is an independent project. It is not affiliated with, endorsed by or s
 **Single purpose**
 
 ```
-Hide content from accounts the user does not follow, and ads, on instagram.com.
+Let the user choose what to see on instagram.com: hide content from accounts they do not follow, ads, and other parts of the page.
 ```
 
 **Justification: storage**
 
 ```
-Saves the user's on/off choice for each filter, and counts of how many items were hidden (totals, and per day for the last 30 days), which are shown in the popup. The counts are only numbers and contain nothing about the items.
+Saves the user's on/off choice for each option, and counts of how many items were hidden (totals, and per day for the last 30 days), which are shown in the popup. The counts are only numbers and contain nothing about the items.
 ```
 
 **Justification: host permission (https://www.instagram.com/*)**

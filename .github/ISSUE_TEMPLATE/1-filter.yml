@@ -60,7 +60,7 @@ body:
     attributes:
       label: LibreFeed version
       description: Shown at the top right of the popup.
-      placeholder: 0.5.3
+      placeholder: 0.6.0
     validations:
       required: true
   - type: textarea
