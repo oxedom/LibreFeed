@@ -20,7 +20,19 @@
 | **Reels tab** | The tab, and Reels from strangers. A Reel a friend sends you still plays |
 | **Explore grid** | The grid. Search keeps working |
 
-All six are on from the start, and each has its own checkbox. You can also have Home open on Instagram's Following feed, which shows the newest posts first, without stories.
+All six are on from the start, and each has its own checkbox. More options are off until you turn them on:
+
+| Option | What it does |
+|---|---|
+| **Stories row** | Hides the row of stories on Home, friends' stories included |
+| **Like and view counts** | Hides the numbers on posts |
+| **Comments** | Hides comments and the box to write one |
+| **Notification count** | Hides the count on the heart. The count on Messages stays |
+| **Threads links** | Hides links to Threads |
+| **Open Messages instead** | Home opens your messages, so there is no feed at all |
+| **Black and white** | Shows Instagram without color |
+
+You can also have Home open on Instagram's Following feed, which shows the newest posts first, without stories.
 
 ## Install
 

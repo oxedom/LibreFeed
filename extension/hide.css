@@ -7,3 +7,7 @@ html[data-librefeed-people] div:has(> div > a[href^="/explore/people/"]) { displ
 
 /* Explore with an empty grid would otherwise show its loading spinner forever. */
 html[data-librefeed-explore][data-librefeed-path="/explore/"] main [role="progressbar"] { visibility: hidden !important; }
+
+html[data-librefeed-threads] a:is([href^="https://www.threads.com/"], [href^="https://www.threads.net/"]) { display: none !important; }
+
+html[data-librefeed-grayscale] { filter: grayscale(1) !important; }

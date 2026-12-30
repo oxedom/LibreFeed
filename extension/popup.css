@@ -10,7 +10,7 @@ fieldset { padding: 3px 7px 7px }
 fieldset + fieldset { margin-top: 9px }
 legend { margin-left: 1px; font-size: 13px }
 .check { padding: 5px 6px; gap: 10px }
-#reload { display: block; width: calc(100% - 26px); margin: 0 13px 12px; min-height: 34px }
+#reload { display: block; position: sticky; bottom: 12px; width: calc(100% - 26px); margin: 0 13px 12px; min-height: 34px }
 #message { margin: 0 13px 12px }
 #message:empty { display: none }
 details { border-top: 1px solid var(--edge); background: var(--paper) }

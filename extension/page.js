@@ -20,7 +20,7 @@
     apply(target, self, args) {
       const out = Reflect.apply(target, self, args);
       try {
-        if (typeof args[0] === 'string' && rules.mightMatch(args[0])) {
+        if (typeof args[0] === 'string' && rules.mightMatch(args[0], settings)) {
           const hidden = {};
           ctx.viewerId = viewerId();
           ctx.openCode = location.pathname.match(/^\/reels?\/([^/]+)/)?.[1];

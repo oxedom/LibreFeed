@@ -145,3 +145,57 @@ test('routes', () => {
   assert.equal(at('/explore/people/'), '/');
   for (const ok of ['/reels/ABC/', '/reel/ABC/', '/reels/audio/1/', '/explore/', '/explore/tags/cats/', '/direct/inbox/', '/someone/']) assert.equal(at(ok), null, ok);
 });
+
+const tray = () => ({ data: { xdt_api__v1__feed__reels_tray: { tray: [{ id: '1' }], broadcasts: [] } } });
+
+test('the stories row stays unless its option is on', () => {
+  let p = tray(); run(p);
+  assert.equal(p.data.xdt_api__v1__feed__reels_tray.tray.length, 1);
+  p = tray(); run(p, { stories: true });
+  assert.deepEqual(p.data.xdt_api__v1__feed__reels_tray, { tray: [], broadcasts: [] });
+  assert.ok(mightMatch(JSON.stringify(tray()).padEnd(101)));
+});
+
+test('like counts are hidden everywhere, and only when the option is on', () => {
+  const counts = { like_and_view_counts_disabled: false, like_count: 7 };
+  const page = () => ({ ...feed({ media: media('friend', true, counts) }), other: [null, { media: { ...counts } }] });
+  const flags = (p) => [p.data[FEED].edges[0].node.media, p.other[1].media].map((m) => m.like_and_view_counts_disabled);
+  let p = page(); run(p);
+  assert.deepEqual(flags(p), [false, false]);
+  p = page(); assert.deepEqual(run(p, { likes: true }), {});
+  assert.deepEqual(flags(p), [true, true]);
+  const text = JSON.stringify(counts).padEnd(101);
+  assert.ok(!mightMatch(text));
+  assert.ok(mightMatch(text, { ...DEFAULTS, likes: true }));
+});
+
+test('payloads that are not objects survive the like option', () => {
+  for (const root of [null, 1, 'x']) assert.equal(clean(root, { ...DEFAULTS, likes: true }), root);
+});
+
+test('comments are switched off the way Instagram does it, without touching likes', () => {
+  const post = { comments_disabled: false, commenting_disabled_for_viewer: null, like_and_view_counts_disabled: false, preview_comments: [{ text: 'hi' }] };
+  const page = () => feed({ media: media('friend', true, structuredClone(post)) });
+  const read = (p) => Object.fromEntries(Object.keys(post).map((k) => [k, p.data[FEED].edges[0].node.media[k]]));
+  let p = page(); run(p);
+  assert.deepEqual(read(p), post);
+  p = page(); run(p, { comments: true });
+  assert.deepEqual(read(p), { comments_disabled: true, commenting_disabled_for_viewer: true, like_and_view_counts_disabled: false, preview_comments: [] });
+});
+
+test('the notification count goes only when its option is on', () => {
+  const page = () => ({ data: { xdt_notification_badge: { badge_count: { total_count: 3 } } } });
+  let p = page(); run(p);
+  assert.equal(p.data.xdt_notification_badge.badge_count.total_count, 3);
+  p = page(); run(p, { badge: true });
+  assert.equal(p.data.xdt_notification_badge.badge_count, null);
+});
+
+test('Home can open on Messages, ahead of the Following feed', () => {
+  const s = { ...DEFAULTS, inbox: true, following: true };
+  assert.equal(reroute('https://www.instagram.com/', s), '/direct/inbox/');
+  assert.equal(reroute('https://www.instagram.com/?variant=following', s), '/direct/inbox/');
+  assert.equal(reroute('https://www.instagram.com/reels/', s), '/direct/inbox/');
+  assert.equal(reroute('https://www.instagram.com/direct/inbox/', s), null);
+  assert.equal(reroute('https://www.instagram.com/friend/', s), null);
+});

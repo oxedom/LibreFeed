@@ -7,6 +7,13 @@ globalThis.__libreFeedRules = (() => {
     people: true,    // "Suggested for you" accounts
     reels: true,     // Reels tab, and unconnected Reels in the viewer
     explore: true,   // Explore grid (search keeps working)
+    stories: false,  // the stories row on Home, friends included
+    likes: false,    // like and view counts
+    comments: false, // comments, and the box to write one
+    badge: false,    // the notification count on the heart
+    threads: false,  // links to Threads (hide.css)
+    grayscale: false, // no color (hide.css)
+    inbox: false,    // open Home on Messages. Wins over `following`
     following: false, // open Home on Instagram's chronological Following feed (it has no stories row)
   });
 
@@ -14,11 +21,19 @@ globalThis.__libreFeedRules = (() => {
   const REELS = 'xdt_api__v1__clips__home__connection_v2';
   const STORY_ADS = 'xdt_injected_story_units';
   const SIMILAR = 'xdt_api__v1__discover__chaining'; // "Suggested for you" on profiles
+  const STORIES = 'xdt_api__v1__feed__reels_tray'; // the stories row on Home
+  const BADGE = 'xdt_notification_badge';
+  // Instagram's own switches, which authors use to hide the counts or turn comments off.
+  const LIKES = 'like_and_view_counts_disabled';
+  const COMMENTS = ['comments_disabled', 'commenting_disabled_for_viewer'];
   const MAX_EMPTY_PAGES = 5;
   const SIDEBAR_SIZE = 5; // accounts the sidebar box shows
-  const NEEDLE = new RegExp(`"(?:${FEED}|${REELS}|${STORY_ADS}|${SIMILAR}|ayml|sectional_items)"`);
+  const NEEDLE = new RegExp(`"(?:${FEED}|${REELS}|${STORY_ADS}|${SIMILAR}|${STORIES}|${BADGE}|ayml|sectional_items)"`);
 
-  const mightMatch = (text) => text.length > 100 && NEEDLE.test(text);
+  const switches = (s) => [...(s.likes ? [LIKES] : []), ...(s.comments ? COMMENTS : [])];
+
+  // Nearly every response with a post in it has these switches, so only look for them when they're wanted.
+  const mightMatch = (text, s = DEFAULTS) => text.length > 100 && (NEEDLE.test(text) || switches(s).some((key) => text.includes(`"${key}"`)));
 
   const authors = (media) => [media.user, ...(media.coauthor_producers || [])].filter(Boolean);
   const isViewer = (p, ctx) => Boolean(ctx.viewerId) && String(p.pk ?? p.id) === ctx.viewerId;
@@ -113,6 +128,17 @@ globalThis.__libreFeedRules = (() => {
     return n;
   }
 
+  // Posts turn up in every kind of response, so this looks everywhere, including inside the feeds.
+  function flip(root, keys, comments) {
+    const stack = [root];
+    while (stack.length) {
+      const o = stack.pop();
+      for (const key of keys) if (key in o) o[key] = true;
+      if (comments && Array.isArray(o.preview_comments)) o.preview_comments = [];
+      for (const v of Object.values(o)) if (v && typeof v === 'object') stack.push(v);
+    }
+  }
+
   // Edits a parsed payload in place, and calls count(kind, howMany) for what it removes.
   function clean(root, s, ctx = {}, count = () => {}) {
     const stack = [root];
@@ -136,6 +162,10 @@ globalThis.__libreFeedRules = (() => {
             count('ads', v.ad_media_items.length);
             v.ad_media_items = [];
           }
+        } else if (key === STORIES) {
+          if (s.stories && Array.isArray(v?.tray)) v.tray = [];
+        } else if (key === BADGE) {
+          if (s.badge && v?.badge_count) v.badge_count = null;
         } else if (key === 'ayml') {
           if (s.people && Array.isArray(v?.groups)) {
             // Instagram sends the sidebar's accounts, then a longer list repeating them. Count what the box would have shown.
@@ -154,6 +184,8 @@ globalThis.__libreFeedRules = (() => {
         } else if (v && typeof v === 'object') stack.push(v);
       }
     }
+    const keys = switches(s);
+    if (keys.length && root && typeof root === 'object') flip(root, keys, s.comments);
     return root;
   }
 
@@ -161,9 +193,10 @@ globalThis.__libreFeedRules = (() => {
   function reroute(href, s) {
     const url = new URL(href);
     if (url.hostname !== 'www.instagram.com') return null;
-    const home = s.following ? '/?variant=following' : '/';
+    const home = s.inbox ? '/direct/inbox/' : s.following ? '/?variant=following' : '/';
     if (s.reels && /^\/reels\/?$/.test(url.pathname)) return home;
     if (s.people && /^\/explore\/people(\/|$)/.test(url.pathname)) return home;
+    if (s.inbox && url.pathname === '/') return home;
     if (s.following && url.pathname === '/' && !url.searchParams.has('variant')) {
       url.searchParams.set('variant', 'following');
       return url.pathname + url.search + url.hash;

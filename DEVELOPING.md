@@ -4,7 +4,7 @@ Instagram parses its embedded page data and its API responses with `JSON.parse`.
 
 - `rules.js`: what to hide and where to redirect. Pure functions, covered by the tests.
 - `page.js`: the `JSON.parse` wrapper, redirects and link handling. Runs in the page's own world.
-- `hide.css`: the Reels tab, the sidebar box and the empty Explore spinner.
+- `hide.css`: the Reels tab, the sidebar box, the empty Explore spinner, Threads links and black and white.
 - `bridge.js`: copies settings to the page and saves the counts.
 - `stats.js`: the counts. All-time totals, plus one row per day for 30 days, in the extension's local storage. Something Instagram sends again is counted again.
 - `popup.*`: the toggles and the counts.
