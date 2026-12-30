@@ -51,7 +51,7 @@ The [release workflow](.github/workflows/release.yml) checks the tag against the
 | New version | Automatic | Automatic |
 | Listing text | Automatic, from [metadata.json](store/firefox/metadata.json) | By hand, from the [listing](store/chrome/listing.md) |
 | Release notes | Automatic, from the changelog | None |
-| Images | By hand | By hand |
+| Icon and screenshots | Automatic, from [store/images](store/images) | By hand |
 
 If a store refuses a version, the release stays up and only that job fails. Chrome waits for one review at a time: when the earlier version is approved, choose **Re-run failed jobs**. To submit an existing release:
 

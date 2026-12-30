@@ -12,7 +12,7 @@ Uses `metadata.json`, so there is nothing to paste. Needs [API credentials](http
 pnpm run publish:firefox web-ext-artifacts/librefeed-0.6.0-firefox.zip
 ```
 
-Then add the screenshots on the add-on's page at [addons.mozilla.org](https://addons.mozilla.org/developers/addons).
+Then run `node store/firefox/images.mjs` to replace the icon and screenshots.
 
 ## On the website
 

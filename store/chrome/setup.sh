@@ -27,10 +27,10 @@ gcloud iam service-accounts add-iam-policy-binding "$account" --project="$projec
 
 cat <<END
 
-Done. In the Chrome developer dashboard, add this service account under Account:
+Done. In the Chrome developer dashboard, add this under Settings > Management > Service account:
   $account
 
-Then set these repository variables. The publisher ID is in the dashboard, under Publisher > Settings.
+Then set these repository variables. The publisher ID is on the same page.
   gh variable set CHROME_SERVICE_ACCOUNT -R oxedom/LibreFeed -b '$account'
   gh variable set CHROME_IDENTITY_PROVIDER -R oxedom/LibreFeed -b '$pool/providers/librefeed'
   gh variable set CHROME_PUBLISHER_ID -R oxedom/LibreFeed -b 'YOUR-PUBLISHER-ID'
